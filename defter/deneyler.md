@@ -1,0 +1,46 @@
+# Deney defteri
+
+Her deney aynı şablonla yazılır: **Soru → Hipotez → Ne yapıldı → Nasıl test edildi → Sonuç → Karar.** Ekran görüntüleri `deneyler/<deney-klasörü>/` içine konur.
+
+---
+
+## D-001 — Çirkin İskelet V0.1
+
+- **Tarih:** 2026-12-01
+- **Dal:** `gelistirme/iskelet-v0.1`
+- **Dosya:** `motor/sonsuz-evrenler-v0.1.html`
+- **Yapan:** İhtiyar Kurt · **İnceleyecek:** Luna (teknik), Emmi (kullanıcı deneyimi)
+
+**Soru:** İki yönde sonsuz, her seviyede farklı ama geri dönüldüğünde aynı kalan bir ölçek yolculuğu, tek bir HTML dosyasında telefonda ve bilgisayarda akıcı çalışabilir mi?
+
+**Hipotez:** Logaritmik bir konum değişkeni, döngüsel bir ölçek atlası ve (kök tohum, evren numarası) ikilisinden üretilen bir tohum sistemi bunun için yeterli.
+
+**Ne yapıldı:**
+- 14 mikroskobik + 15 kozmik durak, yolculuk başına yaklaşık 48 onluk (10 kat) yakınlaşma.
+- Atom altında 3 onluk "bilinmeyen" köprü; yeni evren bu bölgenin içinden doğuyor.
+- Her evrenin renk tonu, galaksi tipi, gezegen tipi ve insanın adı tohumdan geliyor.
+- Fare tekerleği, iki parmak sıkıştırma, tek parmak sürükleme, klavye, otomatik yolculuk (3 hız).
+
+**İhtiyar Kurt'un otomatik testleri (headless Chrome):**
+- Bütün duraklarda ekran görüntüsü alındı, sayfada hata yok.
+- Evren 5'in özellikleri, uzağa gidip geri dönüldükten sonra birebir aynı çıktı (tohum çalışıyor).
+- Komşu evrenlerin kodları birbirinden farklı (ör. Evren 0: 4229EE, Evren 1: FFD1E6).
+- Evren derinliği +1000 ve −500'e atlandığında motor sorunsuz çalıştı.
+- Fare tekerleği, sürükleme ve otomatik yolculuk çalışıyor.
+- Test bilgisayarında yaklaşık 60 kare/saniye. **Gerçek telefonda henüz denenmedi.**
+
+**Emmi'nin değerlendirmesi için sorular:**
+1. Telefonda iki parmakla sıkıştırma ve tek parmakla sürükleme doğal geliyor mu?
+2. Bir evrenden diğerine elle gitmek çok mu uzun? (Açık soru A-002)
+3. Hangi geçişte "kayboldum, neredeyim?" hissi oluştu?
+4. Yer tutucu şekiller, hangi dünyada olduğunu anlamaya yetiyor mu?
+5. Köprüde (bilinmeyen bölge) ne hissettin?
+
+**Luna'nın teknik incelemesi için başlıklar:**
+1. `konumBilgisi` ve `donguNesneleri` fonksiyonlarındaki ölçek matematiği.
+2. Tohum sistemi: `karistir`, `rastgeleUretec`, `evrenTohumu`.
+3. `gorunurNesneler` içindeki solma mantığı.
+4. Çok büyük konum değerlerinde sayı hassasiyeti.
+
+**Sonuç:** İncelemeden sonra yazılacak.
+**Karar:** İncelemeden sonra yazılacak.
