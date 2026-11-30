@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Sonsuz Evrenler — Çirkin İskelet V0.1</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #e8e8e8; }
+  canvas { display: block; width: 100vw; height: 100vh; touch-action: none; }
+  #bilgi { position: fixed; top: 10px; left: 10px; right: 10px; pointer-events: none;
+    font-size: 14px; line-height: 1.45; text-shadow: 0 1px 3px #000, 0 0 8px #000; }
+  #bilgi .buyuk { font-size: 20px; font-weight: 600; }
+  #bilgi .soluk { opacity: .7; }
+  #dongu { position: fixed; left: 10px; right: 10px; top: 0; height: 4px; background: #222; }
+  #donguDolu { height: 100%; width: 0; background: #6cf; }
+  #kontrol { position: fixed; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap;
+    gap: 6px; justify-content: center; padding: 8px; background: rgba(0,0,0,.55); }
+  #kontrol button, #kontrol input { font: inherit; font-size: 14px; color: #eee; background: #222;
+    border: 1px solid #555; border-radius: 6px; padding: 7px 10px; }
+  #kontrol button.aktif { background: #2a5d7a; border-color: #6cf; }
+  #kontrol input { width: 90px; }
+  #ipucu { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    background: rgba(0,0,0,.75); border: 1px solid #555; border-radius: 10px; padding: 14px 18px;
+    text-align: center; font-size: 15px; line-height: 1.6; transition: opacity .6s;
+    pointer-events: none; }
+</style>
+</head>
+<body>
+<canvas id="tuval"></canvas>
+<div id="dongu"><div id="donguDolu"></div></div>
+<div id="bilgi">
+  <div class="buyuk" id="yerAdi">İnsan</div>
+  <div id="olcek"></div>
+  <div id="evren" class="soluk"></div>
+</div>
+<div id="ipucu">
+  <b>Sonsuz Evrenler — Çirkin İskelet V0.1</b><br>
+  Fare tekerleği · iki parmakla sıkıştırma · tek parmakla yukarı/aşağı sürükleme<br>
+  Klavye: ↑ içeri · ↓ dışarı · Boşluk otomatik yolculuk
+</div>
+<div id="kontrol">
+  <button id="btnDisari">⏪ Dışarı</button>
+  <button id="btnDur">⏸ Dur</button>
+  <button id="btnIceri">İçeri ⏩</button>
+  <button id="btnHiz">Hız 1×</button>
+  <button id="btnBasa">Başa dön</button>
+  <input id="tohumGir" inputmode="numeric" title="Kök tohum">
+  <button id="btnTohum">Tohumu değiştir</button>
+</div>
+
+<script>
+'use strict';
+/* =====================================================================
+   SONSUZ EVRENLER — ÇİRKİN İSKELET V0.1
+   Amaç: Görsel güzellik değil, yolculuğun mantığı.
+   - Logaritmik ölçek: Konum P, "kaç onluk (10 kat) yakınlaştık" demektir.
+   - Açık sonsuzluk: Her döngüde başka bir evrene geçilir, evren numarası
+     içeri gittikçe artar, dışarı gittikçe azalır (eksi sayılar = dış evrenler).
+   - Tohum sistemi: Her evrenin özellikleri (kök tohum, evren numarası)
+     ikilisinden üretilir. Aynı ikili → her zaman aynı evren.
+   ===================================================================== */
+
+// ---------------------------------------------------------------------
+// 1) ÖLÇEK ATLASI
+// e = nesnenin gerçek boyutunun 10 tabanında logaritması (metre).
+// Örnek: e = -4.7 → 10^-4.7 m ≈ 20 mikrometre.
+// Değerler yaklaşıktır; kaynak kontrolü defter/bilim.md içinde yapılacak.
+// ---------------------------------------------------------------------
+const MIKRO = [ // bir evrenin insanından içeri doğru
+  { ad: 'İnsan',               tur: 'insan',    e:  0.23 }, // ~1,7 m
+  { ad: 'El',                  tur: 'el',       e: -0.7  }, // ~20 cm
+  { ad: 'Deri yüzeyi',         tur: 'deri',     e: -2.0  }, // ~1 cm
+  { ad: 'Doku',                tur: 'doku',     e: -3.3  }, // ~0,5 mm
+  { ad: 'Hücre',               tur: 'hucre',    e: -4.7  }, // ~20 µm
+  { ad: 'Mitokondri',          tur: 'organel',  e: -6.0  }, // ~1 µm
+  { ad: 'Ribozom',             tur: 'ribozom',  e: -7.6  }, // ~25 nm
+  { ad: 'Protein',             tur: 'protein',  e: -8.3  }, // ~5 nm
+  { ad: 'Atom',                tur: 'atom',     e: -10.0 }, // ~0,1 nm
+  { ad: 'Atomun içi (boşluk)', tur: 'bosluk',   e: -12.0 },
+  { ad: 'Atom çekirdeği',      tur: 'cekirdek', e: -14.0 }, // ~10 fm
+  { ad: 'Proton',              tur: 'proton',   e: -14.8 }, // ~1,7 fm
+  { ad: 'Protonun içi: kuarklar ve gluonlar', tur: 'kuark', e: -16.0 },
+  { ad: 'Bilinmeyen: ölçümlerin bittiği yer',  tur: 'sis',   e: -18.0 },
+];
+const KOZMIK = [ // yeni evrenin dışından insanına doğru
+  { ad: 'Gözlemlenebilir evren', tur: 'evren',     e: 26.94 }, // ~8,8×10^26 m çap
+  { ad: 'Kozmik ağ',             tur: 'ag',        e: 25.8  },
+  { ad: 'Süperküme',             tur: 'superkume', e: 24.7  }, // ~500 milyon ışık yılı
+  { ad: 'Galaksi grubu',         tur: 'grup',      e: 23.0  }, // ~10 milyon ışık yılı
+  { ad: 'Galaksi',               tur: 'galaksi',   e: 21.0  }, // ~100 bin ışık yılı
+  { ad: 'Galaksi kolu',          tur: 'kol',       e: 19.7  },
+  { ad: 'Yıldız mahallesi',      tur: 'mahalle',   e: 17.5  }, // ~30 ışık yılı
+  { ad: 'Oort bulutu',           tur: 'oort',      e: 16.3  },
+  { ad: 'Yıldız sistemi',        tur: 'sistem',    e: 13.0  }, // ~100 AB
+  { ad: 'İç gezegenler',         tur: 'ic',        e: 11.6  }, // ~3 AB
+  { ad: 'Gezegen ve uydusu',     tur: 'uydu',      e: 8.9   },
+  { ad: 'Gezegen',               tur: 'gezegen',   e: 7.1   }, // ~12.700 km
+  { ad: 'Bölge',                 tur: 'bolge',     e: 5.3   },
+  { ad: 'Kasaba',                tur: 'kasaba',    e: 3.5   },
+  { ad: 'Bahçe',                 tur: 'bahce',     e: 1.5   },
+];
+// Döngünün uzunlukları (onluk cinsinden):
+const INSAN_E = MIKRO[0].e;
+const A = INSAN_E - MIKRO[MIKRO.length - 1].e;   // insandan sise
+const B = 3;                                       // köprü: bilinmeyen (yaratıcı bölge)
+const KOZ = KOZMIK[0].e - INSAN_E;                // yeni evrenden insanına
+const C = A + B + KOZ;                             // bir tam döngü
+
+// Bir döngüdeki nesnelerin listesi. Döngü n: Evren n'in insanından başlar,
+// Evren n+1'in bahçesinde biter. p = nesnenin ekranı tam doldurduğu konum.
+function donguNesneleri(n) {
+  const liste = [];
+  MIKRO.forEach((o, i) => liste.push({ ...o, evren: n, idx: i,
+    p: n * C + (INSAN_E - o.e) }));
+  KOZMIK.forEach((o, i) => liste.push({ ...o, evren: n + 1, idx: 100 + i,
+    p: n * C + A + B + (KOZMIK[0].e - o.e) }));
+  return liste;
+}
+
+// Konumdan gerçek ölçeğe: hangi evrendeyiz, ölçek kaç?
+function konumBilgisi(P) {
+  const n = Math.floor(P / C);
+  const o = P - n * C;
+  if (o <= A) return { evren: n, e: INSAN_E - o, kopru: false };
+  if (o < A + B) return { evren: n, e: null, kopru: true, t: (o - A) / B };
+  return { evren: n + 1, e: KOZMIK[0].e - (o - A - B), kopru: false };
+}
+
+// ---------------------------------------------------------------------
+// 2) TOHUM SİSTEMİ
+// ---------------------------------------------------------------------
+function karistir(a, b) {               // iki sayıdan tek bir 32 bit sayı
+  let h = Math.imul((a | 0) ^ 0x9e3779b9, 0x85ebca6b) ^ (b | 0);
+  h = Math.imul(h ^ (h >>> 16), 0x7feb352d);
+  h = Math.imul(h ^ (h >>> 15), 0x846ca68b);
+  return (h ^ (h >>> 16)) >>> 0;
+}
+function rastgeleUretec(tohum) {         // mulberry32: aynı tohum → aynı dizi
+  let s = tohum >>> 0;
+  return function () {
+    s = (s + 0x6D2B79F5) >>> 0;
+    let t = s;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+let KOK = 1;                             // kök tohum (adres çubuğunda ?tohum=...)
+const evrenTohumu = n => karistir(karistir(KOK, n), 0x5E5E);
+const nesneTohumu = (n, idx) => karistir(evrenTohumu(n), idx + 1);
+const evrenKodu = n => evrenTohumu(n).toString(16).toUpperCase().padStart(8, '0').slice(0, 6);
+
+const ISIMLER = ['Ada', 'Deniz', 'Arda', 'Elif', 'Kerem', 'Lale', 'Mira', 'Nehir',
+  'Toprak', 'Yağmur', 'Ece', 'Bora', 'Defne', 'Ilgaz', 'Su', 'Umut', 'Rüzgar', 'Gece'];
+const GALAKSI_TURLERI = ['sarmal', 'çubuklu sarmal', 'eliptik', 'düzensiz'];
+const GEZEGEN_TURLERI = ['okyanus', 'çöl', 'buz', 'orman', 'volkan'];
+
+// Bir evrenin karakteri: renk tonu, galaksi tipi, gezegen tipi, insanın adı
+const evrenOzellikCache = new Map();
+function evrenOzellik(n) {
+  const anahtar = KOK + ':' + n;
+  if (evrenOzellikCache.has(anahtar)) return evrenOzellikCache.get(anahtar);
+  const r = rastgeleUretec(evrenTohumu(n));
+  const oz = {
+    ton: Math.floor(r() * 360),
+    galaksi: GALAKSI_TURLERI[Math.floor(r() * GALAKSI_TURLERI.length)],
+    gezegen: GEZEGEN_TURLERI[Math.floor(r() * GEZEGEN_TURLERI.length)],
+    isim: ISIMLER[Math.floor(r() * ISIMLER.length)],
+    kolSayisi: 2 + Math.floor(r() * 3),
+    yildizRengi: ['#ffd27a', '#fff3d6', '#ffb07a', '#cfe1ff', '#ff8a6a'][Math.floor(r() * 5)],
+  };
+  if (evrenOzellikCache.size > 200) evrenOzellikCache.clear();
+  evrenOzellikCache.set(anahtar, oz);
+  return oz;
+}
+
+// ---------------------------------------------------------------------
+// 3) ÇİZİM
+// ---------------------------------------------------------------------
+const tuval = document.getElementById('tuval');
+const ctx = tuval.getContext('2d');
+let W = 0, H = 0, DIAG = 1, dpr = 1;
+function boyutla() {
+  dpr = Math.min(window.devicePixelRatio || 1, 2);
+  W = window.innerWidth; H = window.innerHeight;
+  tuval.width = Math.round(W * dpr); tuval.height = Math.round(H * dpr);
+  DIAG = Math.hypot(W, H);
+}
+window.addEventListener('resize', boyutla);
+boyutla();
+
+const hsl = (h, s, l, a = 1) => `hsla(${((h % 360) + 360) % 360},${s}%,${l}%,${a})`;
+const kirp = (x, a, b) => Math.max(a, Math.min(b, x));
+const yumusak = x => { x = kirp(x, 0, 1); return x * x * (3 - 2 * x); };
+
+function daire(x, y, r, dolgu, cizgi, kalinlik = 1) {
+  if (r <= 0) return;
+  ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
+  if (dolgu) { ctx.fillStyle = dolgu; ctx.fill(); }
+  if (cizgi) { ctx.strokeStyle = cizgi; ctx.lineWidth = kalinlik; ctx.stroke(); }
+}
+// Merkezi boş bırakarak (bir sonraki dünya görünsün diye) rastgele noktalar
+function noktalar(r, R, cx, cy, adet, rMin, rMax, renkFn, bosMerkez = 0.18) {
+  for (let i = 0; i < adet; i++) {
+    const a = r() * Math.PI * 2;
+    const d = R * (bosMerkez + (1 - bosMerkez) * Math.sqrt(r()));
+    daire(cx + Math.cos(a) * d, cy + Math.sin(a) * d, R * (rMin + r() * (rMax - rMin)), renkFn(r, i));
+  }
+}
+
+// Her nesne türü için basit bir çizim. cx, cy = ekran merkezi; R = yarıçap (piksel)
+function nesneCiz(o, cx, cy, R, zaman) {
+  const oz = evrenOzellik(o.evren);
+  const r = rastgeleUretec(nesneTohumu(o.evren, o.idx));
+  const h = oz.ton;
+  const ayrinti = R < DIAG * 6;   // çok büyükse ayrıntıyı atla (zaten ekran dışında)
+
+  switch (o.tur) {
+    case 'insan': {
+      daire(cx, cy, R, hsl(h + 200, 25, 12));
+      if (!ayrinti) break;
+      const bx = cx - R * 0.35;     // gövde solda, sağ el merkezde
+      ctx.fillStyle = hsl(h + 20, 45, 55);
+      daire(bx, cy - R * 0.45, R * 0.13, hsl(h + 20, 45, 60));           // baş
+      ctx.fillRect(bx - R * 0.12, cy - R * 0.3, R * 0.24, R * 0.5);        // gövde
+      ctx.fillRect(bx - R * 0.1, cy + R * 0.2, R * 0.08, R * 0.45);        // bacak
+      ctx.fillRect(bx + R * 0.02, cy + R * 0.2, R * 0.08, R * 0.45);       // bacak
+      ctx.strokeStyle = hsl(h + 20, 45, 55); ctx.lineWidth = R * 0.06; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(bx + R * 0.1, cy - R * 0.2); ctx.lineTo(cx, cy); ctx.stroke(); // kol → el
+      break;
+    }
+    case 'el': {
+      daire(cx, cy, R, hsl(h + 20, 40, 45));
+      if (!ayrinti) break;
+      ctx.strokeStyle = hsl(h + 20, 40, 32); ctx.lineWidth = Math.max(1, R * 0.03);
+      for (let i = 0; i < 5; i++) {            // parmak çizgileri
+        const x = cx - R * 0.5 + i * R * 0.25;
+        ctx.beginPath(); ctx.moveTo(x, cy - R * 0.9); ctx.lineTo(x, cy - R * 0.35); ctx.stroke();
+      }
+      break;
+    }
+    case 'deri':
+    case 'doku': {
+      daire(cx, cy, R, hsl(h + 10, 35, o.tur === 'deri' ? 40 : 30));
+      if (!ayrinti) break;
+      noktalar(r, R, cx, cy, o.tur === 'deri' ? 40 : 70, 0.03, 0.09,
+        () => hsl(h + 10 + r() * 30, 40, 45 + r() * 15, 0.8), 0.12);
+      break;
+    }
+    case 'hucre': {
+      daire(cx, cy, R, hsl(h + 140, 30, 18), hsl(h + 140, 60, 60), Math.max(2, R * 0.03));
+      if (!ayrinti) break;
+      daire(cx + R * 0.45, cy - R * 0.2, R * 0.25, hsl(h + 260, 40, 35), hsl(h + 260, 50, 60), 2); // çekirdek
+      noktalar(r, R * 0.9, cx, cy, 45, 0.02, 0.05, () => hsl(h + 100 + r() * 80, 50, 55, 0.9), 0.15);
+      break;
+    }
+    case 'organel': {
+      ctx.save(); ctx.translate(cx, cy); ctx.scale(1, 0.6);
+      daire(0, 0, R, hsl(h + 30, 50, 28), hsl(h + 30, 70, 60), 3 / 0.6);
+      ctx.restore();
+      if (!ayrinti) break;
+      ctx.strokeStyle = hsl(h + 30, 70, 55); ctx.lineWidth = Math.max(1, R * 0.02);
+      for (let i = -3; i <= 3; i++) {          // kristalar
+        if (i === 0) continue;
+        const x = cx + i * R * 0.22;
+        ctx.beginPath(); ctx.moveTo(x, cy - R * 0.45); ctx.lineTo(x, cy + R * 0.1); ctx.stroke();
+      }
+      break;
+    }
+    case 'ribozom':
+    case 'protein': {
+      daire(cx, cy, R, hsl(h + 180, 20, 10));
+      if (!ayrinti) break;
+      noktalar(r, R, cx, cy, o.tur === 'ribozom' ? 26 : 40, 0.08, 0.16,
+        () => hsl(h + 160 + r() * 120, 55, 50 + r() * 15, 0.9), 0.15);
+      break;
+    }
+    case 'atom': {
+      const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R);
+      g.addColorStop(0, hsl(h + 200, 70, 70, 0.6)); g.addColorStop(1, hsl(h + 200, 70, 40, 0));
+      daire(cx, cy, R, g);
+      break;
+    }
+    case 'bosluk': {
+      daire(cx, cy, R, hsl(h + 200, 50, 8), hsl(h + 200, 60, 40, 0.5), 2);
+      break;
+    }
+    case 'cekirdek': {
+      daire(cx, cy, R, hsl(h + 340, 30, 12));
+      if (!ayrinti) break;
+      noktalar(r, R * 0.8, cx, cy, 14, 0.14, 0.2,
+        () => (r() < 0.5 ? hsl(0, 70, 55) : hsl(220, 60, 60)), 0.3);
+      break;
+    }
+    case 'proton': {
+      daire(cx, cy, R, hsl(0, 60, 30), hsl(0, 70, 60), 2);
+      if (!ayrinti) break;
+      [[-0.4, -0.3, 120], [0.4, -0.25, 240], [0.1, 0.45, 0]].forEach(([x, y, t]) =>
+        daire(cx + x * R, cy + y * R, R * 0.1, hsl(t, 80, 60)));
+      break;
+    }
+    case 'kuark':
+    case 'sis': {
+      daire(cx, cy, R, o.tur === 'sis' ? hsl(h + 240, 20, 14) : hsl(h + 280, 40, 12));
+      if (!ayrinti) break;
+      const r2 = rastgeleUretec(nesneTohumu(o.evren, o.idx) + Math.floor(zaman * 8)); // titreşim
+      noktalar(r2, Math.min(R, DIAG), cx, cy, 120, 0.004, 0.02,
+        () => hsl(h + 200 + r2() * 100, 30, 70, 0.25 + r2() * 0.4), 0.05);
+      break;
+    }
+    case 'evren':
+    case 'ag':
+    case 'superkume': {
+      daire(cx, cy, R, hsl(h + 230, 40, o.tur === 'evren' ? 6 : 9),
+        o.tur === 'evren' ? hsl(h + 230, 60, 50) : null, 2);
+      if (!ayrinti) break;
+      const dugum = [];
+      for (let i = 0; i < 40; i++) {
+        const a = r() * Math.PI * 2, d = R * Math.sqrt(r()) * 0.95;
+        dugum.push([cx + Math.cos(a) * d, cy + Math.sin(a) * d]);
+      }
+      ctx.strokeStyle = hsl(h + 220, 60, 65, 0.35); ctx.lineWidth = 1;
+      for (let i = 0; i < dugum.length; i++) for (let j = i + 1; j < dugum.length; j++) {
+        const [x1, y1] = dugum[i], [x2, y2] = dugum[j];
+        if (Math.hypot(x1 - x2, y1 - y2) < R * 0.35) {
+          ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+        }
+      }
+      dugum.forEach(([x, y]) => daire(x, y, Math.max(1, R * 0.01), hsl(h + 200, 70, 80)));
+      break;
+    }
+    case 'grup': {
+      daire(cx, cy, R, hsl(h + 230, 40, 7));
+      if (!ayrinti) break;
+      for (let i = 0; i < 9; i++) {
+        const a = r() * 6.28, d = R * (0.3 + 0.6 * r());
+        ctx.save(); ctx.translate(cx + Math.cos(a) * d, cy + Math.sin(a) * d); ctx.rotate(r() * 3);
+        ctx.scale(1, 0.4); daire(0, 0, R * 0.06, hsl(h + 40, 60, 75, 0.8)); ctx.restore();
+      }
+      break;
+    }
+    case 'galaksi': {
+      daire(cx, cy, R, hsl(h + 230, 40, 5));
+      if (!ayrinti) break;
+      const gx = cx - R * 0.45, gy = cy;  // galaksi merkezi solda; biz kolun üzerindeyiz
+      daire(gx, gy, R * 0.12, hsl(h + 40, 70, 80, 0.8));
+      const eliptik = oz.galaksi === 'eliptik';
+      for (let i = 0; i < 260; i++) {
+        let x, y;
+        if (eliptik) { const a = r() * 6.28, d = R * 0.6 * Math.sqrt(r()); x = Math.cos(a) * d; y = Math.sin(a) * d * 0.6; }
+        else {
+          const kol = i % oz.kolSayisi, t = r();
+          const a = t * 4.5 + kol * (6.28 / oz.kolSayisi), d = R * 0.08 + t * R * 0.55;
+          x = Math.cos(a) * d + (r() - 0.5) * R * 0.08; y = Math.sin(a) * d + (r() - 0.5) * R * 0.08;
+        }
+        daire(gx + x, gy + y, Math.max(0.8, R * 0.006), hsl(h + 30 + r() * 60, 60, 80, 0.8));
+      }
+      break;
+    }
+    case 'kol':
+    case 'mahalle': {
+      daire(cx, cy, R, hsl(h + 230, 35, 5));
+      if (!ayrinti) break;
+      noktalar(r, R, cx, cy, o.tur === 'kol' ? 140 : 50, 0.004, 0.012,
+        () => hsl(30 + r() * 200, 70, 85), 0.08);
+      break;
+    }
+    case 'oort': {
+      daire(cx, cy, R, hsl(h + 230, 30, 4), hsl(h + 200, 30, 50, 0.4), 2);
+      if (!ayrinti) break;
+      noktalar(r, R, cx, cy, 80, 0.003, 0.006, () => hsl(200, 20, 80, 0.6), 0.75);
+      break;
+    }
+    case 'sistem':
+    case 'ic': {
+      daire(cx, cy, R, hsl(h + 230, 30, 4));
+      if (!ayrinti) break;
+      // 'ic' seviyesinde yıldız solda; merkezdeki nokta bir gezegenin yörüngesi
+      const sx = o.tur === 'ic' ? cx - R * 0.5 : cx - R * 0.02, sy = cy;
+      daire(sx, sy, Math.max(2, R * (o.tur === 'ic' ? 0.06 : 0.015)), oz.yildizRengi);
+      for (let i = 1; i <= 5; i++) {
+        const yr = o.tur === 'ic' ? R * 0.5 * i / 3 : R * 0.02 * i * i;
+        daire(sx, sy, yr, null, hsl(h + 200, 30, 60, 0.35), 1);
+      }
+      break;
+    }
+    case 'uydu': {
+      daire(cx, cy, R, hsl(h + 230, 30, 4));
+      if (!ayrinti) break;
+      daire(cx, cy, R * 0.6, null, hsl(200, 20, 60, 0.3), 1);
+      daire(cx + R * 0.6 * Math.cos(r() * 6.28), cy + R * 0.6 * Math.sin(r() * 6.28), R * 0.03, '#bbb');
+      break;
+    }
+    case 'gezegen': {
+      const renk = { okyanus: [210, 60, 40], çöl: [35, 60, 50], buz: [195, 30, 80],
+        orman: [120, 45, 35], volkan: [10, 60, 35] }[oz.gezegen];
+      daire(cx, cy, R, hsl(renk[0], renk[1], renk[2]), hsl(renk[0], 60, 80, 0.6), 2);
+      if (!ayrinti) break;
+      noktalar(r, R, cx, cy, 14, 0.08, 0.22, () => hsl(renk[0] + 60 + r() * 40, 40, renk[2] + 8, 0.6), 0);
+      break;
+    }
+    case 'bolge':
+    case 'kasaba':
+    case 'bahce': {
+      const zemin = { bolge: [100, 30, 30], kasaba: [40, 15, 35], bahce: [110, 40, 28] }[o.tur];
+      daire(cx, cy, R, hsl(zemin[0], zemin[1], zemin[2]));
+      if (!ayrinti) break;
+      if (o.tur === 'kasaba') noktalar(r, R, cx, cy, 40, 0.03, 0.05, () => hsl(20, 40, 60), 0.15);
+      else if (o.tur === 'bahce') {
+        ctx.strokeStyle = hsl(110, 50, 45); ctx.lineWidth = Math.max(1, R * 0.03);
+        for (let i = -3; i <= 3; i++) { if (i === 0) continue; const y = cy + i * R * 0.22;
+          ctx.beginPath(); ctx.moveTo(cx - R * 0.8, y); ctx.lineTo(cx + R * 0.8, y); ctx.stroke(); }
+      } else noktalar(r, R, cx, cy, 25, 0.05, 0.12, () => hsl(90 + r() * 40, 30, 25 + r() * 15), 0.1);
+      break;
+    }
+    default: daire(cx, cy, R, hsl(h, 40, 30));
+  }
+}
+
+function etiketCiz(o, cx, cy, R, alfa) {
+  const D = 2 * R;
+  const a = alfa * yumusak((D / DIAG - 0.06) / 0.08) * (1 - yumusak((D / DIAG - 0.7) / 0.25));
+  if (a <= 0.02) return;
+  let yazi = o.ad;
+  if (o.tur === 'insan') yazi += ` — ${evrenOzellik(o.evren).isim}`;
+  if (o.tur === 'galaksi') yazi += ` (${evrenOzellik(o.evren).galaksi})`;
+  if (o.tur === 'gezegen') yazi += ` (${evrenOzellik(o.evren).gezegen})`;
+  if (o.tur === 'evren') yazi += ` · Evren ${o.evren} · kod ${evrenKodu(o.evren)}`;
+  ctx.globalAlpha = a;
+  ctx.font = `${Math.round(13 + 3 * dpr)}px system-ui, sans-serif`;
+  ctx.textAlign = 'center'; ctx.fillStyle = '#fff';
+  ctx.shadowColor = '#000'; ctx.shadowBlur = 6;
+  const y = cy + R + 20 < H - 60 ? cy + R + 20 : cy - R + 26;
+  ctx.fillText(yazi, cx, y);
+  ctx.shadowBlur = 0; ctx.globalAlpha = 1;
+}
+
+// Ekranda görünen nesneler: P'ye yakın döngülerden süz
+function gorunurNesneler(P) {
+  const n0 = Math.floor(P / C);
+  const hepsi = [];
+  for (let n = n0 - 1; n <= n0 + 1; n++) hepsi.push(...donguNesneleri(n));
+  hepsi.sort((a, b) => a.p - b.p);              // büyükten küçüğe
+  const sonuc = [];
+  for (let i = 0; i < hepsi.length; i++) {
+    const o = hepsi[i], d = P - o.p;            // d > 0: ekrandan büyük
+    if (d < -3.3) continue;                      // henüz çok küçük
+    const sonraki = hepsi[i + 1];
+    // Bir nesne, içindeki bir sonraki nesne ekranı doldurdukça solar.
+    const dSonraki = sonraki ? P - sonraki.p : -99;
+    const solma = 1 - yumusak((dSonraki + 0.3) / 0.3);
+    if (solma <= 0) continue;
+    sonuc.push({ o, d, solma });
+  }
+  return sonuc;
+}
+
+// ---------------------------------------------------------------------
+// 4) DURUM, GİRİŞ, DÖNGÜ
+// ---------------------------------------------------------------------
+let P = 0, hedefP = 0;          // şu anki ve hedef konum (onluk)
+let otomatik = 0;               // -1 dışarı, 0 dur, 1 içeri
+const HIZLAR = [0.5, 2, 8];     // onluk / saniye
+let hizIdx = 0;
+
+const ipucu = document.getElementById('ipucu');
+function ipucuGizle() { ipucu.style.opacity = 0; setTimeout(() => ipucu.style.display = 'none', 700); }
+setTimeout(ipucuGizle, 8000);
+
+tuval.addEventListener('wheel', e => {
+  e.preventDefault();
+  const birim = e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? 800 : 1;
+  hedefP += -e.deltaY * birim * 0.002;
+  ipucuGizle();
+}, { passive: false });
+
+const parmaklar = new Map();
+let oncekiMesafe = null, oncekiY = null;
+tuval.addEventListener('pointerdown', e => {
+  tuval.setPointerCapture(e.pointerId);
+  parmaklar.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  oncekiMesafe = null; oncekiY = null; ipucuGizle();
+});
+tuval.addEventListener('pointermove', e => {
+  if (!parmaklar.has(e.pointerId)) return;
+  parmaklar.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  const p = [...parmaklar.values()];
+  if (p.length >= 2) {                       // iki parmak: sıkıştırma
+    const m = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
+    if (oncekiMesafe) hedefP += Math.log10(m / oncekiMesafe);
+    oncekiMesafe = m;
+  } else {                                    // tek parmak: yukarı sürükle = içeri
+    if (oncekiY !== null) hedefP += (oncekiY - e.clientY) * 0.008;
+    oncekiY = e.clientY;
+  }
+});
+function parmakBirak(e) { parmaklar.delete(e.pointerId); oncekiMesafe = null; oncekiY = null; }
+tuval.addEventListener('pointerup', parmakBirak);
+tuval.addEventListener('pointercancel', parmakBirak);
+
+window.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT') return;
+  if (e.key === 'ArrowUp' || e.key === '+') hedefP += 0.25;
+  else if (e.key === 'ArrowDown' || e.key === '-') hedefP -= 0.25;
+  else if (e.key === ' ') otomatikAyarla(otomatik === 0 ? 1 : 0);
+  else return;
+  e.preventDefault(); ipucuGizle();
+});
+
+const btn = id => document.getElementById(id);
+function otomatikAyarla(y) {
+  otomatik = y;
+  btn('btnIceri').classList.toggle('aktif', y === 1);
+  btn('btnDisari').classList.toggle('aktif', y === -1);
+  ipucuGizle();
+}
+btn('btnIceri').onclick = () => otomatikAyarla(otomatik === 1 ? 0 : 1);
+btn('btnDisari').onclick = () => otomatikAyarla(otomatik === -1 ? 0 : -1);
+btn('btnDur').onclick = () => otomatikAyarla(0);
+btn('btnHiz').onclick = () => { hizIdx = (hizIdx + 1) % HIZLAR.length;
+  btn('btnHiz').textContent = 'Hız ' + [1, 4, 16][hizIdx] + '×'; };
+btn('btnBasa').onclick = () => { hedefP = 0; P = 0; otomatikAyarla(0); };
+btn('btnTohum').onclick = () => {
+  const t = parseInt(btn('tohumGir').value, 10);
+  if (!Number.isFinite(t)) return;
+  KOK = t; evrenOzellikCache.clear();
+  const url = new URL(location.href); url.searchParams.set('tohum', t);
+  history.replaceState(null, '', url);
+};
+{ // adres çubuğundan tohum
+  const t = parseInt(new URLSearchParams(location.search).get('tohum'), 10);
+  if (Number.isFinite(t)) KOK = t;
+  btn('tohumGir').value = KOK;
+}
+
+// Ölçeği okunur yazıya çevir
+const ISIK_YILI = 9.4607e15, AB = 1.496e11;
+function sayi(x) { return x.toLocaleString('tr-TR', { maximumSignificantDigits: 2 }); }
+function olcekYazisi(e) {
+  const m = Math.pow(10, e);
+  let s;
+  if (m >= ISIK_YILI * 1e9) s = sayi(m / ISIK_YILI / 1e9) + ' milyar ışık yılı';
+  else if (m >= ISIK_YILI * 1e6) s = sayi(m / ISIK_YILI / 1e6) + ' milyon ışık yılı';
+  else if (m >= ISIK_YILI * 1e3) s = sayi(m / ISIK_YILI / 1e3) + ' bin ışık yılı';
+  else if (m >= ISIK_YILI * 0.1) s = sayi(m / ISIK_YILI) + ' ışık yılı';
+  else if (m >= AB * 0.5) s = sayi(m / AB) + ' astronomik birim';
+  else if (m >= 1e3) s = sayi(m / 1e3) + ' km';
+  else if (m >= 1) s = sayi(m) + ' m';
+  else if (m >= 1e-2) s = sayi(m * 1e2) + ' cm';
+  else if (m >= 1e-3) s = sayi(m * 1e3) + ' mm';
+  else if (m >= 1e-6) s = sayi(m * 1e6) + ' mikrometre';
+  else if (m >= 1e-9) s = sayi(m * 1e9) + ' nanometre';
+  else if (m >= 1e-12) s = sayi(m * 1e12) + ' pikometre';
+  else if (m >= 1e-15) s = sayi(m * 1e15) + ' femtometre';
+  else s = 'atom çekirdeğinden çok daha küçük';
+  const us = e.toLocaleString('tr-TR', { maximumFractionDigits: 1 });
+  return `Ekran genişliği ≈ ${s} &nbsp;<span class="soluk">(10<sup>${us}</sup> m)</span>`;
+}
+
+let sonBilgi = '';
+function bilgiGuncelle(gorunur) {
+  const k = konumBilgisi(P);
+  // Şu an "içinde" olduğumuz nesne: ekranı en son dolduran
+  let simdiki = null;
+  for (const g of gorunur) if (g.d >= -0.35) simdiki = g.o;
+  let ad = simdiki ? simdiki.ad : '';
+  if (simdiki && simdiki.tur === 'insan') ad += ' — ' + evrenOzellik(simdiki.evren).isim;
+  const olcek = k.kopru
+    ? 'Ölçek: bilinmiyor — bilimin ışığının bittiği yer <span class="soluk">(yaratıcı köprü)</span>'
+    : olcekYazisi(k.e);
+  const ev = `Evren derinliği: ${k.evren}${k.evren < 0 ? ' (dış evren)' : ''} · kod ${evrenKodu(k.evren)} · kök tohum ${KOK}`;
+  const anahtar = ad + olcek + ev;
+  if (anahtar !== sonBilgi) {
+    sonBilgi = anahtar;
+    btn('yerAdi').textContent = ad;
+    btn('olcek').innerHTML = olcek;
+    btn('evren').textContent = ev;
+  }
+  const o = ((P % C) + C) % C;
+  btn('donguDolu').style.width = (o / C * 100).toFixed(2) + '%';
+}
+
+let oncekiZaman = performance.now();
+function kare(simdi) {
+  const dt = Math.min(0.1, (simdi - oncekiZaman) / 1000);
+  oncekiZaman = simdi;
+  if (otomatik) hedefP += otomatik * HIZLAR[hizIdx] * dt;
+  P += (hedefP - P) * (1 - Math.exp(-dt * 10));
+  if (Math.abs(hedefP - P) < 1e-6) P = hedefP;
+
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+  const cx = W / 2, cy = H / 2;
+  const gorunur = gorunurNesneler(P);
+  const zaman = simdi / 1000;
+  for (const { o, d, solma } of gorunur) {
+    const R = DIAG / 2 * Math.pow(10, d);           // d=0 → ekranı tam kaplar
+    const D = 2 * R;
+    const gorunme = yumusak(Math.log10(D / 2) / Math.log10(12));  // 2px→24px arası belirir
+    const alfa = gorunme * solma;
+    if (alfa <= 0.01) continue;
+    ctx.globalAlpha = alfa;
+    if (R > DIAG * 50) {                              // devasa: sadece arka plan
+      nesneCiz(o, cx, cy, DIAG * 50, zaman);
+    } else nesneCiz(o, cx, cy, R, zaman);
+    ctx.globalAlpha = 1;
+    etiketCiz(o, cx, cy, R, alfa);
+  }
+  // merkez işareti: yolculuğun yönü
+  ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(cx - 6, cy); ctx.lineTo(cx + 6, cy); ctx.moveTo(cx, cy - 6); ctx.lineTo(cx, cy + 6); ctx.stroke();
+
+  bilgiGuncelle(gorunur);
+  requestAnimationFrame(kare);
+}
+requestAnimationFrame(kare);
+
+// Test ve inceleme için (Luna'nın teknik incelemesi bunu kullanabilir)
+window.SE = {
+  konumaGit(x) { P = hedefP = x; }, konum: () => P, donguUzunlugu: C,
+  evrenKodu, evrenOzellik, konumBilgisi, gorunurNesneler,
+  tohumAyarla(t) { KOK = t; evrenOzellikCache.clear(); },
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+# Karar defteri
+
+Her kesinleşen karar buraya yazılır. Bir karar değişirse eski kayıt silinmez; yeni bir kayıt eklenir ve eskisine "yerine geçti: K-xxx" notu düşülür.
+
+| No | Tarih | Karar | Gerekçe | Öneren / onaylayan |
+| --- | --- | --- | --- | --- |
+| K-001 | 2026-11-30 | **Açık sonsuzluk modeli.** Yolculuk kapalı bir halka değil; her yeni seviye farklı bir evren, iki yönde de sonsuz. | Kullanıcı gerçekten başka dünyalara girdiğini hissetmeli. Mandelbrot kümesi gibi: benzer yapılar, hiçbir zaman aynı dünya değil. | Emmi, Luna, İhtiyar Kurt |
+| K-002 | 2026-11-30 | **Çirkin iskelet önce.** Önce yer tutucularla bütün yolculuk kurulur, dünyalar sonra tek tek güzelleştirilir. | Her deney gerçek bağlamında, iskeletin içinde denensin; birleştirme sona kalıp sürpriz çıkarmasın. | Emmi, Luna, İhtiyar Kurt |
+| K-003 | 2026-12-01 | **Tohum sistemi baştan var.** Her evren (kök tohum, evren numarası) ikilisinden üretilir. Aynı ikili → her zaman aynı evren. | Açık sonsuzluk elle çizilemez; geri dönen kullanıcı aynı dünyayı bulmalı. Motorun temelini etkilediği için sona bırakılmadı. | İhtiyar Kurt (V0.1) |
+| K-004 | 2026-12-01 | **V0.1 tekniği:** Tek HTML dosyası, Canvas 2D, harici kütüphane yok, internet gerekmez. | Emmi dosyayı doğrudan açıp deneyebilsin; her telefonda ve eski bilgisayarda çalışsın. İleride WebGL'e geçmek bu kararı bozmaz. | İhtiyar Kurt (V0.1) |
+| K-005 | 2026-12-01 | **Köprü 3 onluk uzunluğunda yaratıcı bir bölge.** Atom altında yaklaşık 10⁻¹⁸ m'den sonra ölçek "bilinmiyor" olarak gösterilir; yeni evren bu bölgenin içinden doğar. | Bilimin ölçemediği yerde gerçek bir sayı uydurmamak. Planck uzunluğuna kadar inilmiyor, çünkü 10⁻¹⁸ m ile 10⁻³⁵ m arası hakkında görüntülenebilecek bir şey bilinmiyor. | İhtiyar Kurt (V0.1) — tartışmaya açık |
+| K-006 | 2026-12-01 | **Çalışma düzeni:** `main` dalına doğrudan yazılmaz; her iş bir geliştirme dalında yapılır ve Pull Request ile incelenir. | Kaynak kod ve kararlar kalıcı ve geri alınabilir olsun. | Emmi, Luna |
+| K-007 | 2026-12-01 | **Bilimsel doğrulama kuralı:** Esere girecek her bilimsel cümle, `defter/bilim.md` içinde "doğrulandı" olarak işaretlenmeden yayınlanmaz. | İhtiyar Kurt'un, Luna'nın ve Emmi'nin önerileri dahil, hiçbir bilgi kaynaksız kabul edilmez. | Emmi, Luna, İhtiyar Kurt |
+
+## Açık sorular
+
+- **A-001 — Yol hep merkezden mi gider?** V0.1'de yakınlaşma her zaman ekranın merkezine doğru, yani tek bir yol üzerinde. Kullanıcı hangi hücreye, hangi galaksiye gireceğini seçebilmeli mi? Seçebilirse tohum sistemi bir ağaca dönüşür (her dal kendi tohumunu ebeveyninden alır). Teknik olarak mümkün; karar Emmi'nin deneyim değerlendirmesinden sonra.
+- **A-002 — Döngünün uzunluğu.** Bir evrenden diğerine yaklaşık 48 onluk yol var. Elle gidildiğinde uzun mu, yoksa sonsuzluk hissine mi hizmet ediyor?
+- **A-003 — Dış evrenler.** Dışarı çıkınca evren numarası eksiye gidiyor (Evren -1, -2...). Kullanıcıya bu şekilde gösterilmeli mi, yoksa sayısız bir derinlik mi hissettirilmeli?
