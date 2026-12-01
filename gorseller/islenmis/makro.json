@@ -323,5 +323,29 @@
    "#81415d",
    "#583a6c"
   ]
+ },
+ "galaksi_cubuklu": {
+  "dosya": "galaksi_cubuklu.webp",
+  "yaricap": 585,
+  "hedef": [
+   921,
+   358
+  ]
+ },
+ "galaksi_eliptik": {
+  "dosya": "galaksi_eliptik.webp",
+  "yaricap": 500,
+  "hedef": [
+   800,
+   470
+  ]
+ },
+ "galaksi_duzensiz": {
+  "dosya": "galaksi_duzensiz.webp",
+  "yaricap": 540,
+  "hedef": [
+   1042,
+   733
+  ]
  }
 }

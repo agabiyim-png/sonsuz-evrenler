@@ -184,3 +184,16 @@ Her deney aynı şablonla yazılır: **Soru → Hipotez → Ne yapıldı → Nas
 7. **Galaksi kolundan sonrası:** Yıldız mahallesi, gezegen ve insan hâlâ çirkin yer tutucu (Makro V2).
 
 **Sonuç / Karar:** Emmi'nin telefon ve ses testinden sonra.
+
+### D-005 güncellemesi (V1.1, 2026-12-01 akşam)
+
+- **Eşik cümlesi kaldırıldı (K-013).** Bilgi panelindeki ölçek göstergesi ve bölge etiketi duruyor.
+- **Dört galaksi tipi (K-014, G-015…G-017):**
+  - *Çubuklu sarmal:* Evren 0'da her zaman bu tip; yakınlaşma bir kolun üzerinde.
+  - *Düzensiz:* Yakınlaşma pembe bir yıldız oluşum bölgesine; sonraki durak "Yıldız oluşum bölgesi".
+  - *Eliptik:* Kol görseli yerine kodla yaşlı, sıcak renkli yıldızlardan bir "Yıldız denizi"; bulutsu yok, çünkü eliptik galaksilerde gaz ve toz çok azdır. Bu son bilgi bilim defterinde henüz doğrulanmadı.
+  - Yıldız renkleri hayal evrenlerinde görselle birlikte döndürülüyor.
+- **Düzeltme:** Çizim bütçesini aşan yıldız katmanı artık tümden kaybolmuyor, seyreltiliyor.
+- **Bilim defteri:** B-301 (Samanyolu çubuklu sarmal) ve B-302 (Güneş'in konumu) NASA kaynaklarıyla doğrulandı.
+- **Otomatik test:** Dört tip için galaksi → kol geçişleri hatasız, 41–60 kare/sn. Ekran görüntüleri: `deneyler/05-kapi-makro/galaksi-tipleri.png`.
+- **Dosya boyutu 10 MB.** Bir sonraki aşamada görselleri dosyanın dışına almak gerekecek (Makro V2 önerisinde).

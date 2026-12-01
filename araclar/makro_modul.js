@@ -16,6 +16,10 @@ Object.assign(KATMAN, {
   yildiz_1: { t: 300,   adet: 4, yildiz: true, tohum: 71, yogun: true },
   yildiz_2: { t: 30,    adet: 3, yildiz: true, tohum: 72, yogun: true },
   yildiz_3: { t: 3,     adet: 2, yildiz: true, tohum: 73, yogun: true },
+  // Eliptik galaksi: yaşlı, sıcak renkli yıldızlar; gaz ve toz yok denecek kadar az (bulutsu katmanı yok)
+  yildiz_yasli_1: { t: 200, adet: 6, yildiz: true, tohum: 74, renkler: ['#fff4ea', '#ffe2b8', '#ffd2a1', '#ffc58a', '#ffcc6f', '#ffb46b'] },
+  yildiz_yasli_2: { t: 20,  adet: 5, yildiz: true, tohum: 75, renkler: ['#fff4ea', '#ffe2b8', '#ffd2a1', '#ffc58a', '#ffcc6f', '#ffb46b'] },
+  yildiz_yasli_3: { t: 2,   adet: 3, yildiz: true, tohum: 76, renkler: ['#fff4ea', '#ffe2b8', '#ffd2a1', '#ffc58a', '#ffcc6f', '#ffb46b'] },
 });
 // Kozmik duraklar. varyant: evren tohumu hangisini seçer (Evren 0 her zaman ilkini).
 // don: hayal evrenlerinde görsel tohumla döndürülür ve aynalanır.
@@ -27,10 +31,34 @@ Object.assign(DURAK, {
                on: { birim: ISIK_YILI_M, maske: [1.4e7, 6e6], katmanlar: ['gal_uzak', 'gal_cuce'] } },
   galaksi:   { gorsel: 'galaksi', don: true,
                arka: { birim: ISIK_YILI_M, maske: [1.4e7, 6e6], katmanlar: ['gal_uzak', 'gal_cuce'] },
-               on: { birim: ISIK_YILI_M, maske: [6000, 5000], katmanlar: ['yildiz_1'] } },
+               on: { birim: ISIK_YILI_M, maske: [6000, 5000], katmanlar: ['yildiz_1'] },
+               tip: { 'çubuklu sarmal': { gorsel: 'galaksi_cubuklu' },
+                      'düzensiz': { gorsel: 'galaksi_duzensiz' },
+                      'eliptik': { gorsel: 'galaksi_eliptik', sonme: [7, 10],
+                                   on: { birim: ISIK_YILI_M, maske: [6000, 5000], katmanlar: ['yildiz_yasli_1'] } } } },
   kol:       { gorsel: 'kol', don: true, belirme: [-0.75, 0.45],
-               on: { birim: ISIK_YILI_M, maske: [3000, 2500], katmanlar: ['bulutsu', 'yildiz_1', 'yildiz_2', 'yildiz_3'], pece: [2.5, 8] } },
+               on: { birim: ISIK_YILI_M, maske: [3000, 2500], katmanlar: ['bulutsu', 'yildiz_1', 'yildiz_2', 'yildiz_3'], pece: [2.5, 8] },
+               // Eliptik galaksinin kolu yoktur: burada görsel yerine kodla yaşlı yıldızlardan oluşan bir "yıldız denizi"
+               tip: { 'eliptik': { gorsel: null, belirme: [-0.9, 0.6],
+                                   on: { birim: ISIK_YILI_M, maske: [1e5, 1e5], isilti: ['#ffcf9a', 0.16],
+                                         katmanlar: ['yildiz_yasli_1', 'yildiz_yasli_2', 'yildiz_yasli_3'] } } } },
 });
+const tipCache = new Map();
+function tipliDurak(tur, tip) {
+  const k = tur + ':' + tip;
+  if (!tipCache.has(k)) { const D = DURAK[tur]; tipCache.set(k, D.tip[tip] ? Object.assign({}, D, D.tip[tip]) : D); }
+  return tipCache.get(k);
+}
+// Galaksi tipine göre durak adı: eliptik ve düzensiz galaksilerin "kolu" yoktur
+function nesneAdi(o) {
+  if (!o) return '';
+  if (o.tur === 'kol') {
+    const t = evrenOzellik(o.evren).galaksi;
+    if (t === 'eliptik') return 'Yıldız denizi';
+    if (t === 'düzensiz') return 'Yıldız oluşum bölgesi';
+  }
+  return o.ad;
+}
 
 // Köprüdeki ilerleme: 0 = ölçümlerin bittiği yer (10⁻¹⁸ m), 1 = yeni evren ekranı dolduruyor
 function kopruIlerleme(n) { return (P - (n * C + A)) / B; }
@@ -149,7 +177,7 @@ function sesGuncelle(zaman) {
   SES.suzgec.frequency.setTargetAtTime(kesim * (1 + 1.5 * sisme), t, 0.3);
 }
 
-// --- Arayüz: bilim / hayal ayrımı, eşik cümlesi ------------------------
+// --- Arayüz: bilim / hayal ayrımı (eşik cümlesi K-013 ile kaldırıldı) ----
 function makroArayuz(zaman) {
   const k = konumBilgisi(P), n = Math.floor(P / C), tk = kopruIlerleme(n);
   let yazi, renk;
@@ -161,8 +189,6 @@ function makroArayuz(zaman) {
   } else { yazi = `Hayal edilmiş evren · Evren ${k.evren} · kod ${evrenKodu(k.evren)}`; renk = '#ffcf7a'; }
   const b = btn('bolge');
   if (b.textContent !== yazi) { b.textContent = yazi; b.style.color = renk; btn('olcek').style.color = k.evren === 0 || k.kopru ? '' : '#ffdf9e'; }
-  const op = yumusak((tk - 0.04) / 0.12) * (1 - yumusak((tk - 0.36) / 0.14));
-  const es = btn('esik'); if (Math.abs((+es.style.opacity || 0) - op) > 0.01) es.style.opacity = op.toFixed(3);
   sesGuncelle(zaman);
 }
 function kopruOlcekYazisi(t) {

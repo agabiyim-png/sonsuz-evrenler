@@ -185,6 +185,7 @@ function canliKatman(B, o, cx, cy, R, zaman, gorselBuyutme) {
   const taban = ctx.globalAlpha;
   const d = Math.log10(R / (DIAG / 2));
   if (B.zemin) ortamDisk(cx, cy, mR * nmPx, mY * nmPx, yumusak((d - B.zemin[0]) / B.zemin[1]));
+  if (B.isilti) { const a1 = ctx.globalAlpha; ctx.globalAlpha = a1 * B.isilti[1]; ctx.fillStyle = renkDondur(B.isilti[0], tonFarki(o.evren)); ctx.fillRect(0, 0, W, H); ctx.globalAlpha = a1; }
   if (B.pece) ortamDisk(cx, cy, mR * nmPx, mY * nmPx, 0.8 * yumusak((gorselBuyutme - B.pece[0]) / B.pece[1]));
   if (mod !== 0 || !B.katmanlar.length) return;
   const gx0 = Math.max(-mD, -cx / nmPx), gx1 = Math.min(mD, (W - cx) / nmPx);
@@ -204,7 +205,9 @@ function canliKatman(B, o, cx, cy, R, zaman, gorselBuyutme) {
       : yumusak((ortPx - 1.2) / 2.5) * (1 - yumusak((ortPx - DIAG * 0.08) / (DIAG * 0.08)));
     if (a <= 0.01) continue;
     const i0 = Math.floor(gx0 / K.t), i1 = Math.floor(gx1 / K.t), j0 = Math.floor(gy0 / K.t), j1 = Math.floor(gy1 / K.t);
-    if ((i1 - i0 + 1) * (j1 - j0 + 1) * K.adet > 1800) continue;      // telefonu boğma
+    const karo = (i1 - i0 + 1) * (j1 - j0 + 1);
+    let adetSinir = K.adet;                                          // telefonu boğma: bütçeyi aşan katman seyreltilir ya da atlanır
+    if (karo * K.adet > 1800) { if (!K.yildiz || karo > 1800) continue; adetSinir = Math.max(1, Math.floor(1800 / karo)); }
     const sayfa = K.sayfa && GORSEL[K.sayfa].hazir ? seviyeler(K.sayfa, o.evren) : null;
     const sm = K.sayfa ? MIKRO_VERI[K.sayfa] : null;
     const idxler = K.idx || (sm ? sm.parcalar.map((_, i) => i) : null);
@@ -232,14 +235,14 @@ function canliKatman(B, o, cx, cy, R, zaman, gorselBuyutme) {
       for (let k = 0; k < K.adet; k++) {
         let x = (i + r()) * K.t, y = (j + r()) * K.t;
         const s = K.yildiz ? 0 : K.s[0] + r() * (K.s[1] - K.s[0]), f1 = r() * 6.283, f2 = r() * 6.283, sec = r(), aci0 = r() * 6.283, kal = r();
-        const m = maske(x, y); if (m <= 0.02) continue;
+        const m = maske(x, y); if (m <= 0.02 || k >= adetSinir) continue;
         if (K.yogun && kal > yogunluk) continue;
         if (K.yildiz) {                                   // yıldız: çözümlenemeyen ışık noktası, hafifçe parıldar
           const px = cx + x * nmPx, py = cy + y * nmPx;
           if (px < 0 || px > W || py < 0 || py > H) continue;
           const boy = sec > 0.97 ? 2.6 : sec > 0.8 ? 1.7 : 1.1;
           ctx.globalAlpha = taban * a * m * (0.65 + 0.35 * Math.sin(zaman * (1.5 + kal * 3) + f1));
-          ctx.fillStyle = YILDIZ_RENK[Math.floor(f2 / 6.2832 * YILDIZ_RENK.length)];
+          const yr = K.renkler || YILDIZ_RENK; ctx.fillStyle = renkDondur(yr[Math.floor(f2 / 6.2832 * yr.length)], fark);
           ctx.fillRect(px - boy / 2, py - boy / 2, boy, boy);
           if (sec > 0.992) { ctx.fillRect(px - 5, py - 0.4, 10, 0.8); ctx.fillRect(px - 0.4, py - 5, 0.8, 10); }
           cizilen++; continue;
@@ -414,7 +417,8 @@ function mikroCiz(o, cx, cy, R, zaman) {
     case 'kuark': kuarkCiz(o, cx, cy, R, zaman); return true;
   }
   if (o.tur === 'sis') { kapiCiz(o, cx, cy, R, zaman); return true; }
-  const D = DURAK[o.tur];
+  let D = DURAK[o.tur];
+  if (D.tip) D = tipliDurak(o.tur, evrenOzellik(o.evren).galaksi);       // galaksi tipine göre farklı durak
   const sec = rastgeleUretec(nesneTohumu(o.evren, 500 + o.idx));
   const gorsel = D.varyant ? D.varyant[o.evren === 0 ? 0 : Math.floor(sec() * D.varyant.length)] : D.gorsel;
   const don = D.don && o.evren !== 0 ? { aci: sec() * 6.2832, ayna: sec() < 0.5 } : null;   // Evren 0 (bizim evren) sabit

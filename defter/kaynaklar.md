@@ -25,6 +25,9 @@ Esere giren her görsel, ses, veri ve kod parçası buraya kaynağı ve lisansı
 | G-014 | `gorseller/ham/kapi-konsept-luna.png` | Yapay zekâ görseli | Luna · ChatGPT Image Generation · 2026-12-01 · istem: **kayıtlı değil** | OpenAI kullanım koşulları — **kontrol edilecek** | Luna | 1254×1254. Kapı konsepti. Yalnızca yön verdi, esere girmedi. |
 | S-004 | `gorseller/ham/parcalar-galaksi-luna.png` | Yapay zekâ görseli | Luna · ChatGPT Image Generation · 2026-12-01 · istem: **kayıtlı değil** | OpenAI kullanım koşulları — **kontrol edilecek** | Luna | 1254×1254. 20 parça otomatik ayrıştı. |
 | S-005 | `gorseller/ham/parcalar-bulutsu-luna.png` | Yapay zekâ görseli | Luna · ChatGPT Image Generation · 2026-12-01 · istem: **kayıtlı değil** | OpenAI kullanım koşulları — **kontrol edilecek** | Luna | 1254×1254. 15 parça ayrıştı; 10 numara bir galaksi olduğu için bulutsulardan çıkarıldı. |
+| G-015 | `gorseller/ham/galaksi-cubuklu-luna.png` | Yapay zekâ görseli | Luna · ChatGPT Image Generation · 2026-12-01 · istem: **kayıtlı değil** | OpenAI kullanım koşulları — **kontrol edilecek** | Luna | 1254×1254. Çubuklu sarmal (E-005). Evren 0'ın galaksisi (Samanyolu temsili). Hedef bir kolun üzerinde. |
+| G-016 | `gorseller/ham/galaksi-eliptik-luna.png` | Yapay zekâ görseli | Luna · ChatGPT Image Generation · 2026-12-01 · istem: **kayıtlı değil** | OpenAI kullanım koşulları — **kontrol edilecek** | Luna | 1254×1254. Eliptik (E-006). Kol yok; hedef büyük eksen üzerinde, merkezden uzakta. |
+| G-017 | `gorseller/ham/galaksi-duzensiz-luna.png` | Yapay zekâ görseli | Luna · ChatGPT Image Generation · 2026-12-01 · istem: **kayıtlı değil** | OpenAI kullanım koşulları — **kontrol edilecek** | Luna | 1254×1254. Düzensiz (E-007). Hedef pembe bir yıldız oluşum bölgesi. |
 
 ## Hatırlatmalar
 

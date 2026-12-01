@@ -15,7 +15,9 @@ Her kesinleşen karar buraya yazılır. Bir karar değişirse eski kayıt silinm
 | K-009 | 2026-12-01 | **Evren 0 bizim gerçek evrenimizdir;** kapıdan sonraki evrenler hayal edilmiştir. | Tek bir gerçek ev, sonsuz sayıda olası evren. | Emmi, Luna |
 | K-010 | 2026-12-01 | **Kapı üç evreden oluşur:** Susma → Örgü → Açılış. Ses ve sessizlik geçişin parçasıdır. | Bilimin sustuğu yeri patlamayla değil, biçimin sürekliliğiyle hissettirmek. | Emmi, Luna (İhtiyar Kurt'un önerisi) |
 | K-011 | 2026-12-01 | **Dürüstlük dili:** Ekranda her an "Bizim evrenimiz", "Bilinmeyen" ya da "Hayal edilmiş evren" yazar; hayal bölgesinde ölçek göstergesi amber renktedir. | Bilim ile hayal açıkça ayrılsın. | Emmi, Luna |
-| K-012 | 2026-12-01 | **Eşik cümlesi:** "Bilginin bittiği yerde, ihtimaller başlar." | Felsefi bir cümle; K-007 kapsamında değil. | Luna |
+| K-012 | 2026-12-01 | ~~**Eşik cümlesi:**~~ (yerine geçti: K-013) "Bilginin bittiği yerde, ihtimaller başlar." | Felsefi bir cümle; K-007 kapsamında değil. | Luna |
+| K-013 | 2026-12-01 | **Yolculukta yazılı cümle yok.** Eşik cümlesi kaldırıldı; geçişin anlamı görüntü, hareket, ses ve sessizlikle verilir. Bilimsel açıklamalar ileride ayrı bir bilgi bölümünde. (K-012'nin yerine geçti.) | Rüyaya dalan birine "kendine gel" demek gibi; keşif atmosferini bozuyor. | Emmi, Luna |
+| K-014 | 2026-12-01 | **Galaksi tipleri:** Sarmal, çubuklu sarmal, eliptik, düzensiz; tohum seçer. Evren 0 her zaman çubuklu sarmaldır (Samanyolu, B-301). Kolu olmayan galaksilerde sonraki durak "Yıldız denizi" (eliptik) ya da "Yıldız oluşum bölgesi" (düzensiz) olur. | Eliptik ve düzensiz galaksilerin belirgin kolları yoktur. | Emmi, Luna, İhtiyar Kurt |
 
 ## Açık sorular
 

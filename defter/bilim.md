@@ -35,6 +35,13 @@ Esere girecek ya da kararlarımızı etkileyen her bilimsel iddia burada durur. 
 | B-107 | Harvard'ın *Inner Life of the Cell* animasyonu hücre içini fazla boş gösterdiği için eleştirildi; *Protein Packing* bu eleştiriye bir cevaptı. | Doğrulanmadı | |
 | B-108 | Beyindeki nöron ağı ile kozmik ağ bazı istatistiksel özelliklerde benzerlik gösteriyor. | Doğrulanmadı | Vazza ve Feletti, 2020 (*Frontiers in Physics*). Kapının görsel dilinin dayanağı. |
 
+## Kozmos
+
+| No | İddia | Durum | Kaynak / not |
+| --- | --- | --- | --- |
+| B-301 | Samanyolu büyük bir çubuklu sarmal galaksidir. Onu bütün olarak gösteren bir fotoğraf yoktur, çünkü yalnızca içinden görüntülenebilir; dışarıdan bakışlar çizimdir. | Doğrulandı | NASA Imagine the Universe, "The Milky Way Galaxy": https://imagine.gsfc.nasa.gov/science/objects/milkyway1.html |
+| B-302 | Güneş, Samanyolu'nun dış kenarından merkeze doğru yaklaşık üçte bir uzaklıkta, çubuk bölgesinin dışında bulunur. | Doğrulandı | NASA APOD, 2005-08-25 "Barred Spiral Milky Way": https://apod.nasa.gov/rjn/apod/ap050825.html — Makro V2'de Evren 0'ın yakınlaşma noktası için. |
+
 ## Hipotezler ve felsefe
 
 | No | İddia | Durum | Kaynak / not |

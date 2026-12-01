@@ -62,4 +62,10 @@ for ad, f in [('galaksi', 'parcalar-galaksi-luna.png'), ('bulutsu', 'parcalar-bu
     kaydet('parcalar-' + ad + '.webp', a, siyah_seffaf(a), boyut=(627, 627), q=80)
     meta['parca_' + ad] = dict(dosya='parcalar-' + ad + '.webp', olcek=0.5, parcalar=parcalar, renkler=renkler)
     print(ad, len(parcalar), [(i, (p[0] + p[2] // 2), (p[1] + p[3] // 2)) for i, p in enumerate(parcalar)])
+# Galaksi tipleri (E-005…E-007). Hedef: çubukluda bir kolun üzerinde, düzensizde pembe yıldız oluşum bölgesi,
+# eliptikte (kol yok) merkezden uzakça, büyük eksen üzerinde sakin yıldız denizi
+for ad, f, yaricap, hedef in [('galaksi_cubuklu', 'galaksi-cubuklu-luna.png', 585, [921, 358]),
+                              ('galaksi_eliptik', 'galaksi-eliptik-luna.png', 500, [800, 470]),
+                              ('galaksi_duzensiz', 'galaksi-duzensiz-luna.png', 540, [1042, 733])]:
+    a = yukle(f); kaydet(ad + '.webp', a, siyah_seffaf(a)); meta[ad] = dict(dosya=ad + '.webp', yaricap=yaricap, hedef=hedef)
 json.dump(meta, open(O + 'makro.json', 'w'), indent=1)

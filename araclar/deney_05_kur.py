@@ -13,21 +13,21 @@ def rep(old, new):
     src = src.replace(old, new)
 
 rep('<title>Sonsuz Evrenler — Çirkin İskelet V0.1</title>', '<title>Sonsuz Evrenler — Kapı + Makro Dünya V1</title>')
-rep('  #ipucu {', '''  #esik { position: fixed; left: 6%; right: 6%; top: 30%; text-align: center; pointer-events: none; opacity: 0;
-    font: italic 300 24px/1.4 Georgia, "Times New Roman", serif; letter-spacing: .02em; color: #efe9ff;
-    text-shadow: 0 0 18px rgba(160,130,255,.55), 0 1px 3px #000; }
-  #bolge { font-size: 12.5px; margin-top: 2px; }
+rep('  #ipucu {', '''  #bolge { font-size: 12.5px; margin-top: 2px; }
   #ipucu {''')
 rep('<b>Sonsuz Evrenler — Çirkin İskelet V0.1</b><br>',
     '<b>Sonsuz Evrenler — Kapı + Makro Dünya V1</b><br>"🌌 Kapı yolculuğu": atomun içinden yeni bir evrenin galaksisine.<br>"🔈 Ses" ile sesi aç. Elle de gezebilirsin:<br>')
 rep('  <div id="evren" class="soluk"></div>\n</div>',
-    '  <div id="evren" class="soluk"></div>\n  <div id="bolge"></div>\n  <div id="olcum" class="soluk"></div>\n</div>\n<div id="esik">Bilginin bittiği yerde, ihtimaller başlar.</div>')
+    '  <div id="evren" class="soluk"></div>\n  <div id="bolge"></div>\n  <div id="olcum" class="soluk"></div>\n</div>')
 rep('  <button id="btnBasa">Başa dön</button>',
     '  <button id="btnBasa">Başa dön</button>\n  <button id="btnKapi">🌌 Kapı yolculuğu</button>\n  <button id="btnMikro">🔬 Mikro yolculuk</button>\n  <button id="btnSes">🔈 Ses: kapalı</button>\n  <button id="btnMod" class="aktif">Mod: Canlı</button>')
 rep("  { ad: 'Doku',                tur: 'doku',     e: -3.3  }, // ~0,5 mm",
     "  { ad: 'Doku',                tur: 'doku',     e: -4.3  }, // ~50 µm görüş alanı (Mikro Dünya V1)")
-rep("const GALAKSI_TURLERI = ['sarmal', 'çubuklu sarmal', 'eliptik', 'düzensiz'];",
-    "const GALAKSI_TURLERI = ['sarmal', 'sarmal', 'sarmal', 'sarmal'];   // Makro V1: yalnız sarmal galaksi görseli var (D-005)")
+# Evren 0 bizim evrenimiz: galaksisi Samanyolu, yani çubuklu sarmal (B-301, doğrulandı)
+rep("    galaksi: GALAKSI_TURLERI[Math.floor(r() * GALAKSI_TURLERI.length)],",
+    "    galaksi: n === 0 ? (r(), 'çubuklu sarmal') : GALAKSI_TURLERI[Math.floor(r() * GALAKSI_TURLERI.length)],")
+rep("  let yazi = o.ad;", "  let yazi = nesneAdi(o);")
+rep("  let ad = simdiki ? simdiki.ad : '';", "  let ad = nesneAdi(simdiki);")
 rep('// Her nesne türü için basit bir çizim. cx, cy = ekran merkezi; R = yarıçap (piksel)',
     modul + '\n// Her nesne türü için basit bir çizim. cx, cy = ekran merkezi; R = yarıçap (piksel)')
 rep('function nesneCiz(o, cx, cy, R, zaman) {\n', 'function nesneCiz(o, cx, cy, R, zaman) {\n  if (mikroCiz(o, cx, cy, R, zaman)) return;\n')
