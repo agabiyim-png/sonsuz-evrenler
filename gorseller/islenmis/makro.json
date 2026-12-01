@@ -354,6 +354,11 @@
   "hedef": [
    705,
    621
+  ],
+  "disk": [
+   626,
+   620,
+   605
   ]
  },
  "anadolu": {
@@ -387,5 +392,103 @@
    760,
    830
   ]
+ },
+ "yildiz": {
+  "dosya": "yildiz.webp",
+  "yaricap": 220,
+  "hedef": [
+   311,
+   300
+  ],
+  "disk": [
+   311,
+   300,
+   220
+  ],
+  "boyut": 627
+ },
+ "gz_col": {
+  "dosya": "gz_col.webp",
+  "yaricap": 598,
+  "hedef": [
+   745,
+   640
+  ],
+  "disk": [
+   621,
+   617,
+   598
+  ],
+  "boyut": 1254
+ },
+ "gz_buz": {
+  "dosya": "gz_buz.webp",
+  "yaricap": 597,
+  "hedef": [
+   700,
+   700
+  ],
+  "disk": [
+   620,
+   612,
+   597
+  ],
+  "boyut": 1254
+ },
+ "gz_volkan": {
+  "dosya": "gz_volkan.webp",
+  "yaricap": 596,
+  "hedef": [
+   560,
+   700
+  ],
+  "disk": [
+   615,
+   612,
+   596
+  ],
+  "boyut": 1254
+ },
+ "gz_orman": {
+  "dosya": "gz_orman.webp",
+  "yaricap": 600,
+  "hedef": [
+   720,
+   560
+  ],
+  "disk": [
+   622,
+   612,
+   600
+  ],
+  "boyut": 1254
+ },
+ "ay": {
+  "dosya": "ay.webp",
+  "yaricap": 583,
+  "hedef": [
+   621,
+   616
+  ],
+  "disk": [
+   621,
+   616,
+   583
+  ],
+  "boyut": 1254
+ },
+ "gz_okyanus": {
+  "dosya": "gz_okyanus.webp",
+  "yaricap": 240,
+  "hedef": [
+   200,
+   230
+  ],
+  "disk": [
+   256,
+   256,
+   240
+  ],
+  "boyut": 512
  }
 }

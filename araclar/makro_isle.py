@@ -85,4 +85,23 @@ a = yukle('kasaba-dereboğazi-luna.png'); kaydet('kasaba.webp', a, kenar_dikdort
 meta['kasaba'] = dict(dosya='kasaba.webp', yaricap=627, hedef=[735, 760])          # hedef: bir evin bahçesi
 a = yukle('bahce-cilek-luna.png'); kaydet('bahce.webp', a, kenar_dikdortgen(a))
 meta['bahce'] = dict(dosya='bahce.webp', yaricap=627, hedef=[760, 830])            # hedef: çilek sıraları
+# Paket A: yıldız, gezegenler, uydu. disk: görseldeki gezegen diskinin merkezi ve yarıçapı (piksel)
+def disk_kaydet(ad, a, cx, cy, R, hedef, boyut=None):
+    kaydet(ad + '.webp', a, daire_maske(a, cx, cy, R), boyut=boyut)
+    k = (boyut[0] / a.shape[1]) if boyut else 1
+    meta[ad] = dict(dosya=ad + '.webp', yaricap=R * k, hedef=[hedef[0] * k, hedef[1] * k], disk=[cx * k, cy * k, R * k],
+                    boyut=(boyut[0] if boyut else a.shape[1]))
+a = yukle('yildiz-luna.png'); kaydet('yildiz.webp', a, siyah_seffaf(a), boyut=(627, 627))
+meta['yildiz'] = dict(dosya='yildiz.webp', yaricap=220, hedef=[311, 300], disk=[311, 300, 220], boyut=627)
+meta['dunya']['disk'] = [626, 620, 605]
+for ad, f, cx, cy, R, hedef in [('gz_col', 'gezegen-col-luna.png', 621, 617, 598, [745, 640]),
+                                ('gz_buz', 'gezegen-buz-luna.png', 620, 612, 597, [700, 700]),
+                                ('gz_volkan', 'gezegen-volkan-luna.png', 615, 612, 596, [560, 700]),
+                                ('gz_orman', 'gezegen-orman-luna.png', 622, 612, 600, [720, 560]),
+                                ('ay', 'uydu-ay-luna.png', 621, 616, 583, [621, 616])]:
+    disk_kaydet(ad, yukle(f), cx, cy, R, hedef)
+# Okyanus gezegeni yalnız toplu görselde var: sol üstteki diski kes (≈500 px, büyütmeden)
+a = yukle('gezegen-atlas-a-luna.png')[0:512, 0:512]
+a = np.pad(a, ((4, 0), (2, 0), (0, 0)))[:512, :512]
+disk_kaydet('gz_okyanus', a, 256, 256, 240, [200, 230])
 json.dump(meta, open(O + 'makro.json', 'w'), indent=1)

@@ -46,7 +46,6 @@ Object.assign(DURAK, {
 // --- Evren 0'ın yeryüzü (Makro V2-B): Dünya'dan çilek bahçesine ---------------
 KATMAN.isik_tozu = { t: 2, adet: 1, yildiz: true, suzul: 0.5, tohum: 81, renkler: ['#fff3c4', '#ffe39a', '#ffd27a', '#fff9e6'] };
 Object.assign(DURAK, {
-  gezegen: { gorsel: 'dunya', evren0: true },
   bolge:   { gorsel: 'anadolu', evren0: true, belirme: [-0.75, 0.45], golge: 7 },
   vadi:    { gorsel: 'vadi', evren0: true, belirme: [-0.75, 0.45], golge: 5 },
   kasaba:  { gorsel: 'kasaba', evren0: true, belirme: [-0.75, 0.45], golge: 3 },
@@ -225,3 +224,178 @@ function kopruOlcekYazisi(t) {
     ? 'Ekran genişliği &lt; 10<sup>-18</sup> m · <span class="soluk">ölçümler burada bitiyor</span>'
     : 'Ölçek: ? &nbsp;<span class="soluk">(bilinmeyen)</span>';
 }
+
+// =====================================================================
+// MAKRO V2-A: YILDIZ SİSTEMİ (Paket A)
+// Yıldız mahallesi → Oort bulutu → yıldız sistemi → iç gezegenler → gezegen ve uydusu → gezegen.
+// Dünya metre cinsinden, yakınlaşma noktasına (hedef gezegen) göre tanımlıdır. Hedef gezegen ile
+// birlikte dönen çerçeve: yıldız hep solda, diğer gezegenler kendi yıllarıyla yörüngelerinde döner.
+// Uzaklıklar gerçek oranlı; yıldız ve gezegenler gerçek boyutlarında çok küçük olduğundan
+// ekranda en küçük görünür boyutla (ve parıltıyla) çizilir.
+// =====================================================================
+const AU_M = 1.496e11, IY = 9.4607e15;
+// Bizim Güneş Sistemi (Evren 0): [ad, yörünge (AB), yarıçap (m), renk, halka]
+const GUNES_SISTEMI = [
+  ['Merkür', 0.387, 2.44e6, '#9a8f86'], ['Venüs', 0.723, 6.05e6, '#e8cfa0'], ['Dünya', 1, 6.371e6, null],
+  ['Mars', 1.524, 3.39e6, '#c1440e'], ['Jüpiter', 5.203, 6.99e7, '#d8b48a'], ['Satürn', 9.537, 5.82e7, '#e3cf9a', 1],
+  ['Uranüs', 19.19, 2.54e7, '#9fd8e0'], ['Neptün', 30.07, 2.46e7, '#4a6fd8'],
+];
+const GZ_GORSEL = { 'okyanus': 'gz_okyanus', 'çöl': 'gz_col', 'buz': 'gz_buz', 'orman': 'gz_orman', 'volkan': 'gz_volkan' };
+const DEV_RENK = ['#d8b48a', '#e3cf9a', '#9fd8e0', '#4a6fd8', '#c9a0dc', '#e0a080', '#a0c8a0'];
+const sistemCache = new Map();
+function sistemVerisi(n) {
+  const k = KOK + ':' + n;
+  if (sistemCache.has(k)) return sistemCache.get(k);
+  const r = rastgeleUretec(karistir(evrenTohumu(n), 0x5157));
+  const oz = evrenOzellik(n);
+  let gez;
+  if (n === 0) gez = GUNES_SISTEMI.map(([ad, a, rad, renk, halka]) => ({ ad, a: a * AU_M, rad, renk, halka, hedef: ad === 'Dünya', faz: r() * 6.2832 }));
+  else {
+    const adet = 4 + Math.floor(r() * 5), hi = Math.floor(r() * Math.min(3, adet - 1)), f = 1.45 + r() * 0.5;
+    gez = [];
+    for (let i = 0; i < adet; i++) {
+      const a = AU_M * Math.pow(f, i - hi), dev = i > hi + 1 && r() < 0.7;
+      const tip = GEZEGEN_TURLERI[Math.floor(r() * GEZEGEN_TURLERI.length)];
+      gez.push({ a, rad: dev ? 2e7 + r() * 6e7 : 2e6 + r() * 6e6, hedef: i === hi, faz: r() * 6.2832, halka: dev && r() < 0.35,
+                 renk: dev ? DEV_RENK[Math.floor(r() * DEV_RENK.length)] : null, gorsel: dev ? null : GZ_GORSEL[tip] });
+    }
+  }
+  const hedef = gez.find(g => g.hedef);
+  hedef.gorsel = n === 0 ? 'dunya' : GZ_GORSEL[oz.gezegen];
+  hedef.rad = n === 0 ? 6.371e6 : 6.371e6;                        // gezegen durağı ~12.700 km (ölçek atlası)
+  const ay = { a: n === 0 ? 3.844e8 : 1.5e8 + r() * 4e8, rad: n === 0 ? 1.737e6 : 8e5 + r() * 2e6, faz: r() * 6.2832 };
+  // Komşu yıldızlar (±20 ışık yılı) ve Oort bulutu (2.000–100.000 AB)
+  const komsu = [];
+  for (let i = 0; i < 140; i++) komsu.push([(r() - 0.5) * 40 * IY, (r() - 0.5) * 40 * IY, r(), r()]);
+  const oort = new Float32Array(900 * 2);
+  for (let i = 0; i < 900; i++) {
+    const d = AU_M * Math.exp(Math.log(2000) + r() * Math.log(50)), t = r() * 6.2832, c = r() * 2 - 1;
+    oort[i * 2] = Math.cos(t) * Math.sqrt(1 - c * c) * d; oort[i * 2 + 1] = Math.sin(t) * Math.sqrt(1 - c * c) * d;
+  }
+  const v = { gez, hedef, ay, komsu, oort, yildizRengi: n === 0 ? '#fff4d6' : oz.yildizRengi };
+  if (sistemCache.size > 16) sistemCache.clear();
+  sistemCache.set(k, v);
+  return v;
+}
+
+// Görsel bir diski (gezegen, ay, yıldız) ekranda (x, y) merkezli, rp yarıçaplı çiz
+function diskCiz(ad, evren, x, y, rp) {
+  const g = GORSEL[ad];
+  if (!hazir(ad)) return false;
+  const [dx, dy, dr] = g.disk, s = rp / dr;
+  const liste = seviyeler(ad, evren), k = seviyeSec(liste, s * dpr), f = Math.pow(2, k), img = liste[k];
+  ctx.drawImage(img, x - dx * s, y - dy * s, g.boyut * s, g.boyut * s);
+  return true;
+}
+// Gece yüzü: yıldızın tersine bakan yarı gölgede
+function geceYuzu(x, y, rp, yx, yy, guc = 0.75) {
+  const L = Math.hypot(yx - x, yy - y) || 1, ux = (x - yx) / L, uy = (y - yy) / L;
+  const g = ctx.createLinearGradient(x - ux * rp * 0.1, y - uy * rp * 0.1, x + ux * rp, y + uy * rp);
+  g.addColorStop(0, 'rgba(0,0,8,0)'); g.addColorStop(0.45, `rgba(0,0,8,${guc * 0.75})`); g.addColorStop(1, `rgba(0,0,8,${guc})`);
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, rp * 1.01, 0, 6.2832); ctx.fill();
+}
+function parilti(x, y, rr, renk, a, fark = 0) {
+  if (rr < 1) return;
+  const g = ctx.createRadialGradient(x, y, 0, x, y, rr);
+  g.addColorStop(0, renkDondur(renk, fark, a)); g.addColorStop(0.25, renkDondur(renk, fark, a * 0.35)); g.addColorStop(1, renkDondur(renk, fark, 0));
+  ctx.fillStyle = g; ctx.fillRect(x - rr, y - rr, rr * 2, rr * 2);
+}
+
+let sistemKare = -1;
+function sistemCiz(o, cx, cy, R, zaman) {
+  if (sistemKare === olcum.kare) return;                 // bütün sistem karede bir kez çizilir (en büyük görünen durağın saydamlığıyla)
+  sistemKare = olcum.kare;
+  const n = o.evren, S = sistemVerisi(n), mPx = 2 * R / Math.pow(10, o.e), fark = tonFarki(n);
+  const X = m => cx + m * mPx, Y = m => cy + m * mPx;
+  const a0 = ctx.globalAlpha;
+  const wT = 6.2832 / 150;                               // hedef gezegenin bir "yılı" 150 saniye (temsili)
+  const yx = -S.hedef.a, yy = 0;                          // yıldız: dönen çerçevede hep solda
+  const ekran = DIAG / mPx;                               // ekran köşegeni (metre)
+
+  // 1) Komşu yıldızlar (yıldız mahallesi)
+  const km = yumusak((Math.log10(ekran / IY) + 0.3) / 0.6);          // ekran > ~0,5 ışık yılı iken görünür
+  if (km > 0.01) {
+    for (const [x, y, p, q] of S.komsu) {
+      const px = X(x), py = Y(y); if (px < -20 || px > W + 20 || py < -20 || py > H + 20) continue;
+      const renk = YILDIZ_RENK[Math.floor(q * YILDIZ_RENK.length)], boy = p > 0.9 ? 3 : p > 0.6 ? 2 : 1.3;
+      ctx.globalAlpha = a0 * km * (0.75 + 0.25 * Math.sin(zaman * (1 + q * 2) + p * 9));
+      if (p > 0.9) parilti(px, py, 14, renk, 0.55, n ? fark : 0);
+      ctx.fillStyle = renk; ctx.fillRect(px - boy / 2, py - boy / 2, boy, boy);
+    }
+  }
+  // 2) Oort bulutu: milyarlarca buzlu cisim (temsili 900 nokta), ancak ekran yeterince büyükken
+  const oa = yumusak((Math.log10(ekran / AU_M) - 3.2) / 0.5) * (1 - yumusak((Math.log10(ekran / AU_M) - 6.6) / 0.5));
+  if (oa > 0.01) {
+    ctx.globalAlpha = a0 * oa * 0.5; ctx.fillStyle = renkDondur('#cfe3ff', fark);
+    for (let i = 0; i < 900; i++) {
+      const px = X(yx + S.oort[i * 2]), py = Y(yy + S.oort[i * 2 + 1]);
+      if (px >= 0 && px <= W && py >= 0 && py <= H) ctx.fillRect(px, py, 1, 1);
+    }
+  }
+  // 3) Yörüngeler
+  ctx.lineWidth = 1;
+  for (const g of S.gez) {
+    const rp = g.a * mPx;
+    const ya = yumusak((rp - 6) / 20) * (1 - yumusak((rp - DIAG * 6) / (DIAG * 6)));
+    if (ya <= 0.01) continue;
+    ctx.globalAlpha = a0 * ya * (g.hedef ? 0.32 : 0.18);
+    ctx.strokeStyle = renkDondur('#8fb4ff', fark);
+    ctx.beginPath(); ctx.arc(X(yx), Y(yy), rp, 0, 6.2832); ctx.stroke();
+  }
+  // 4) Yıldız: gerçek boyutu + en az 4 px çekirdek ve parıltı
+  {
+    const px = X(yx), py = Y(yy), gercek = 6.957e8 * mPx, rp = Math.max(gercek, 4);
+    const pr = Math.min(Math.max(rp * 4, 26), DIAG * 1.2);
+    if (px > -pr && px < W + pr && py > -pr && py < H + pr) {
+      ctx.globalAlpha = a0; parilti(px, py, pr, S.yildizRengi, 0.85, n === 0 ? 0 : fark);
+      ctx.globalAlpha = a0; if (!diskCiz('yildiz', n, px, py, rp)) daire(px, py, rp, S.yildizRengi);
+    }
+  }
+  // 5) Gezegenler (dönen çerçeve) ve hedef gezegenin uydusu
+  for (const g of S.gez) {
+    if (g.hedef) continue;                               // hedef gezegeni "gezegen" durağı çizer (yakın planda)
+    const t = g.faz + (Math.pow(S.hedef.a / g.a, 1.5) - 1) * wT * zaman;
+    const gx = yx + Math.cos(t) * g.a, gy = yy + Math.sin(t) * g.a;
+    const px = X(gx), py = Y(gy), gercek = g.rad * mPx, rp = Math.max(gercek, 1.3);
+    if (px < -rp * 3 || px > W + rp * 3 || py < -rp * 3 || py > H + rp * 3) continue;
+    const ga = yumusak((g.a * mPx - 6) / 20);           // yörüngesi ayırt edilecek kadar büyükse görünür
+    if (ga <= 0.01) continue;
+    ctx.globalAlpha = a0 * ga;
+    if (rp < 3) { parilti(px, py, 5, g.renk || '#d0d8ff', 0.4); daire(px, py, rp, g.renk ? renkDondur(g.renk, n ? fark : 0) : '#d8d8e0'); continue; }
+    if (g.halka) { ctx.strokeStyle = renkDondur('#e8d8b0', n ? fark : 0, 0.55); ctx.lineWidth = rp * 0.25;
+      ctx.beginPath(); ctx.ellipse(px, py, rp * 2.1, rp * 0.6, -0.35, 0, 6.2832); ctx.stroke(); }
+    if (!(g.gorsel && diskCiz(g.gorsel, n, px, py, rp))) daire(px, py, rp, renkDondur(g.renk || '#aaa', n ? fark : 0));
+    geceYuzu(px, py, rp, X(yx), Y(yy));
+  }
+  // Hedef gezegen uzaktayken: küçük, parlak bir nokta (yakında "gezegen" durağı devralır)
+  {
+    const rp = S.hedef.rad * mPx;
+    if (rp < 2.5) { ctx.globalAlpha = a0 * yumusak((S.hedef.a * mPx - 6) / 20);
+      parilti(cx, cy, 6, n === 0 ? '#9fc4ff' : '#d0e0ff', 0.55); daire(cx, cy, Math.max(rp, 1.3), n === 0 ? '#9fc4ff' : '#e0e8ff'); }
+  }
+  // Uydu: hedef gezegenin çevresinde (kendi ayı)
+  {
+    const t = S.ay.faz + zaman * 6.2832 / 45, ax = Math.cos(t) * S.ay.a, ay = Math.sin(t) * S.ay.a;
+    const rpYor = S.ay.a * mPx, ya = yumusak((rpYor - 8) / 25) * (1 - yumusak((rpYor - DIAG * 5) / (DIAG * 5)));
+    if (ya > 0.01) {
+      ctx.globalAlpha = a0 * ya * 0.2; ctx.strokeStyle = renkDondur('#c0c8d8', fark);
+      ctx.beginPath(); ctx.arc(cx, cy, rpYor, 0, 6.2832); ctx.stroke();
+      const px = X(ax), py = Y(ay), rp = Math.max(S.ay.rad * mPx, 1.5);
+      if (px > -rp && px < W + rp && py > -rp && py < H + rp) {
+        ctx.globalAlpha = a0 * ya;
+        if (rp < 3) parilti(px, py, 5, '#ddddee', 0.4);
+        if (!diskCiz('ay', n, px, py, rp)) daire(px, py, rp, '#bbb');
+        geceYuzu(px, py, rp, X(yx), Y(yy));
+      }
+    }
+  }
+  ctx.globalAlpha = a0;
+}
+
+// Gezegen durağı: görsel + gece yüzü (yıldız solda) — Evren 0'da akşam, Türkiye gündüzün sonunda
+DURAK.gezegen = { gorsel: 'dunya', tipAlan: 'gezegen', tip0: 'dunya', golge: 5, gece: true,
+  tip: { 'okyanus': { gorsel: 'gz_okyanus' }, 'çöl': { gorsel: 'gz_col' }, 'buz': { gorsel: 'gz_buz' },
+         'orman': { gorsel: 'gz_orman' }, 'volkan': { gorsel: 'gz_volkan' } } };
+const SISTEM_TURLERI = new Set(['mahalle', 'oort', 'sistem', 'ic', 'uydu']);
+['mahalle', 'oort', 'sistem', 'ic', 'uydu'].forEach(t => MIKRO_TURLER.add(t));
+Object.assign(EVREN0_ADLARI, { mahalle: 'Güneş\'in mahallesi', sistem: 'Güneş Sistemi', ic: 'İç gezegenler', uydu: 'Dünya ve Ay' });

@@ -11,16 +11,26 @@ const MIKRO_VERI = __MIKRO_VERI__;
 const GORSEL = {};
 for (const ad in MIKRO_VERI) {
   const g = MIKRO_VERI[ad];
-  g.boyut = 1254; g.hazir = false; g.img = new Image();
-  g.img.onload = () => { g.hazir = true; };
-  g.img.src = g.veri;
+  g.boyut = g.boyut || 1254; g.hazir = false; g.img = null;
   GORSEL[ad] = g;
 }
+// Görseller gerektiğinde yüklenir (yayın sürümünde ayrı dosyalar); açılıştan sonra hepsi sırayla arkadan yüklenir
+function hazir(ad) {
+  const g = GORSEL[ad];
+  if (!g.img) { g.img = new Image(); g.img.onload = () => { g.hazir = true; }; g.img.src = g.veri; }
+  return g.hazir;
+}
+(function arkaYukle() {
+  const sira = Object.keys(GORSEL); let i = 0;
+  const sonraki = () => { while (i < sira.length && GORSEL[sira[i]].img) i++; if (i >= sira.length) return;
+    const ad = sira[i++]; hazir(ad); GORSEL[ad].img.addEventListener('load', sonraki); GORSEL[ad].img.addEventListener('error', sonraki); };
+  setTimeout(sonraki, 1500);
+})();
 // Mod: 0 = Canlı (görsel + kod), 1 = Sadece görseller, 2 = Çirkin iskelet
 let mod = Math.max(0, Math.min(2, parseInt(new URLSearchParams(location.search).get('mod') || '0', 10) || 0));
 const filtreVar = (() => { try { const c = document.createElement('canvas').getContext('2d');
   c.filter = 'hue-rotate(10deg)'; return c.filter === 'hue-rotate(10deg)'; } catch (e) { return false; } })();
-const olcum = { fps: 60, buyutme: 0, parcacik: 0, satir: '', parca: 0 };
+const olcum = { fps: 60, buyutme: 0, parcacik: 0, satir: '', parca: 0, kare: 0 };
 const PARCA_BUTCE = 450;   // karede en fazla bu kadar parça görseli; fazlası renkli nokta olarak çizilir
 
 // --- Renk yardımcıları ------------------------------------------------
@@ -100,7 +110,7 @@ function seviyeSec(liste, fizikselPiksel) {
 // Ana görseli çiz: görseldeki "hedef" noktası ekranın merkezine gelir
 function gorselCiz(ad, evren, cx, cy, R, don) {
   const g = GORSEL[ad];
-  if (!g.hazir) return false;
+  if (!hazir(ad)) return false;
   const s = R / g.yaricap;
   if (don && (don.aci || don.ayna)) {                  // tohumla döndürülmüş / aynalanmış görsel (hedef noktası etrafında)
     const yar = (DIAG / 2) / s;
@@ -208,7 +218,7 @@ function canliKatman(B, o, cx, cy, R, zaman, gorselBuyutme) {
     const karo = (i1 - i0 + 1) * (j1 - j0 + 1);
     let adetSinir = K.adet;                                          // telefonu boğma: bütçeyi aşan katman seyreltilir ya da atlanır
     if (karo * K.adet > 1800) { if (!K.yildiz || karo > 1800) continue; adetSinir = Math.max(1, Math.floor(1800 / karo)); }
-    const sayfa = K.sayfa && GORSEL[K.sayfa].hazir ? seviyeler(K.sayfa, o.evren) : null;
+    const sayfa = K.sayfa && hazir(K.sayfa) ? seviyeler(K.sayfa, o.evren) : null;
     const sm = K.sayfa ? MIKRO_VERI[K.sayfa] : null;
     const idxler = K.idx || (sm ? sm.parcalar.map((_, i) => i) : null);
 
@@ -418,13 +428,14 @@ function mikroCiz(o, cx, cy, R, zaman) {
     case 'kuark': kuarkCiz(o, cx, cy, R, zaman); return true;
   }
   if (o.tur === 'sis') { kapiCiz(o, cx, cy, R, zaman); return true; }
+  if (SISTEM_TURLERI.has(o.tur)) { sistemCiz(o, cx, cy, R, zaman); return true; }
   let D = DURAK[o.tur];
   if (D.evren0 && o.evren !== 0) return false;                          // yalnız bizim evrenimiz için görsel var
-  if (D.tip) D = tipliDurak(o.tur, evrenOzellik(o.evren).galaksi);       // galaksi tipine göre farklı durak
+  if (D.tip) D = tipliDurak(o.tur, o.evren === 0 && D.tip0 ? D.tip0 : evrenOzellik(o.evren)[D.tipAlan || 'galaksi']);   // tipe göre farklı durak
   const sec = rastgeleUretec(nesneTohumu(o.evren, 500 + o.idx));
   const gorsel = D.varyant ? D.varyant[o.evren === 0 ? 0 : Math.floor(sec() * D.varyant.length)] : D.gorsel;
   const don = D.don && o.evren !== 0 ? { aci: sec() * 6.2832, ayna: sec() < 0.5 } : null;   // Evren 0 (bizim evren) sabit
-  if (gorsel && !GORSEL[gorsel].hazir) return false;
+  if (gorsel && !hazir(gorsel)) return false;
   const a0 = ctx.globalAlpha;
   if (D.belirme) ctx.globalAlpha = a0 * yumusak((Math.log10(R / (DIAG / 2)) - D.belirme[0]) / D.belirme[1]);
   if (ctx.globalAlpha > 0.005) {
@@ -434,6 +445,10 @@ function mikroCiz(o, cx, cy, R, zaman) {
     if (gorsel && gAlfa > 0.01) { const a1 = ctx.globalAlpha; ctx.globalAlpha = a1 * gAlfa; gorselCiz(gorsel, o.evren, cx, cy, R, don); ctx.globalAlpha = a1; }
     const buyutme = gorsel ? R / GORSEL[gorsel].yaricap * dpr : 0;
     if (D.golge && gorsel) bulutGolgeleri(o, gorsel, cx, cy, R, zaman, D.golge);
+    if (D.gece && gorsel && GORSEL[gorsel].disk) {          // gece yüzü: yıldız solda
+      const g = GORSEL[gorsel], s = R / g.yaricap, x = cx + (g.disk[0] - g.hedef[0]) * s, y = cy + (g.disk[1] - g.hedef[1]) * s, rp = g.disk[2] * s;
+      if (rp < DIAG * 3) geceYuzu(x, y, rp, x - rp * 100, y - rp * 8, 0.8);
+    }
     if (D.on) canliKatman(D.on, o, cx, cy, R, zaman, buyutme);
   }
   ctx.globalAlpha = a0;

@@ -18,6 +18,7 @@ Her kesinleşen karar buraya yazılır. Bir karar değişirse eski kayıt silinm
 | K-012 | 2026-12-01 | ~~**Eşik cümlesi:**~~ (yerine geçti: K-013) "Bilginin bittiği yerde, ihtimaller başlar." | Felsefi bir cümle; K-007 kapsamında değil. | Luna |
 | K-013 | 2026-12-01 | **Yolculukta yazılı cümle yok.** Eşik cümlesi kaldırıldı; geçişin anlamı görüntü, hareket, ses ve sessizlikle verilir. Bilimsel açıklamalar ileride ayrı bir bilgi bölümünde. (K-012'nin yerine geçti.) | Rüyaya dalan birine "kendine gel" demek gibi; keşif atmosferini bozuyor. | Emmi, Luna |
 | K-014 | 2026-12-01 | **Galaksi tipleri:** Sarmal, çubuklu sarmal, eliptik, düzensiz; tohum seçer. Evren 0 her zaman çubuklu sarmaldır (Samanyolu, B-301). Kolu olmayan galaksilerde sonraki durak "Yıldız denizi" (eliptik) ya da "Yıldız oluşum bölgesi" (düzensiz) olur. | Eliptik ve düzensiz galaksilerin belirgin kolları yoktur. | Emmi, Luna, İhtiyar Kurt |
+| K-015 | 2026-12-01 | **Depo herkese açık, yayın GitHub Pages ile.** Görseller ayrı dosyalar; `gh-pages` dalından yayınlanır (`main`'e dokunulmaz). Tek dosya sürümü de üretilmeye devam eder. | Tek dosya 16 MB'a ulaştı; telefonda bağlantıyla açmak daha hafif. | Emmi |
 
 ## Açık sorular
 

@@ -208,3 +208,20 @@ Her deney aynı şablonla yazılır: **Soru → Hipotez → Ne yapıldı → Nas
 - **Adlar (Evren 0):** Dünya, Anadolu, Vadi, Dereboğazı, Çilek bahçesi. Evren 0'ın insanında artık uydurma bir ad (Mira) yok, sadece "İnsan" yazıyor.
 - **Otomatik test:** Hata yok, 58–60 kare/sn. Ekran görüntüleri: `deneyler/05-kapi-makro/dunyadan-bahceye.png`.
 - **Dosya boyutu 13,6 MB.** Yayın biçimi kararı (GitHub Pages ya da küçültme) artık acil.
+
+### D-005 güncellemesi (Makro V2-A: yıldız sistemi, 2026-12-01 gece)
+
+- **Görseller:** G-023…G-030 (Luna, Paket A). Okyanus gezegeni toplu görselden kesildi; P-001 (Avrupa–Afrika Dünya'sı) kullanılmadı.
+- **Yıldız mahallesi → Oort bulutu → yıldız sistemi → iç gezegenler → gezegen ve uydusu → gezegen** artık tamamen kodla, aynı metre ölçeğinde tek bir dünya:
+  - *Komşu yıldızlar* (±20 ışık yılı, parıldayan).
+  - *Oort bulutu:* 2.000–100.000 AB arasında 900 buzlu cisim (temsili sayı).
+  - *Yörüngeler* ve *gezegenler:* Evren 0'da gerçek Güneş Sistemi (8 gezegen, gerçek yörünge uzaklıkları ve Kepler oranlarıyla dönüş). Hayal evrenlerinde 4–8 gezegen, tohumla; iç gezegenler Luna'nın görselleri, dış devler kodla, bazılarında halka.
+  - *Dönen çerçeve:* Hedef gezegen hep merkezde, yıldız hep solda; diğer gezegenler hedef gezegene göre döner. Bir "yıl" 150 saniye (temsili).
+  - *Uydu:* Evren 0'da Ay (gerçek uzaklık 384.400 km), hayal evrenlerinde tohumla.
+  - Yıldız ve gezegenler gerçek boyutlarında çok küçük kaldığından en küçük görünür boyutla ve parıltıyla çiziliyor.
+  - *Gece yüzü:* Gezegenlerin ve Ay'ın yıldıza bakmayan yarısı karanlık. Evren 0'da Türkiye akşam tarafında; bahçedeki akşam ışığıyla tutarlı.
+- **Gezegen durağı her evrende görselli:** Evren 0'da Dünya, hayal evrenlerinde gezegen tipine göre beş görselden biri (renk evrenle birlikte döner).
+- **"🌍 Eve dönüş":** Yıldız mahallesinden çilek bahçesine (~40 sn). **"🌌 Kapı yolculuğu"** artık yeni evrenin gezegeninde duruyor.
+- **Yayın (K-015):** Görseller gerektiğinde yükleniyor, açılıştan sonra arkadan sırayla iniyor.
+- **Otomatik test:** Hata yok, 56–60 kare/sn. Ekran görüntüleri: `deneyler/05-kapi-makro/yildiz-sistemi.png`.
+- **Bilinen eksikler:** Yıldız görseli (G-023) yalnız küçük bir disk olarak görünüyor, çünkü yolculuk yıldızın 1 AB yakınından geçiyor. Hayal evrenlerinde gezegen yüzeyinin altı hâlâ yer tutucu (Paket C). Gezegen bilgileri (yörünge uzaklıkları, Ay uzaklığı) bilim defterinde doğrulanmadı.
