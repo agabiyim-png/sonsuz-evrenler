@@ -238,7 +238,8 @@ function canliKatman(B, o, cx, cy, R, zaman, gorselBuyutme) {
         const m = maske(x, y); if (m <= 0.02 || k >= adetSinir) continue;
         if (K.yogun && kal > yogunluk) continue;
         if (K.yildiz) {                                   // yıldız: çözümlenemeyen ışık noktası, hafifçe parıldar
-          const px = cx + x * nmPx, py = cy + y * nmPx;
+          const su = K.suzul || 0;                        // süzülen ışık tozu: yavaşça salınır
+          const px = cx + (x + su * Math.sin(zaman * 0.23 + f1)) * nmPx, py = cy + (y + su * Math.cos(zaman * 0.19 + f2)) * nmPx;
           if (px < 0 || px > W || py < 0 || py > H) continue;
           const boy = sec > 0.97 ? 2.6 : sec > 0.8 ? 1.7 : 1.1;
           ctx.globalAlpha = taban * a * m * (0.65 + 0.35 * Math.sin(zaman * (1.5 + kal * 3) + f1));
@@ -406,7 +407,7 @@ function kuarkCiz(o, cx, cy, R, zaman) {                 // protonun içi: kayna
 
 // --- Dağıtıcı: nesneCiz bunu önce çağırır ---------------------------------
 const MIKRO_TURLER = new Set(['doku', 'hucre', 'organel', 'ribozom', 'protein', 'atom', 'bosluk', 'cekirdek', 'proton', 'kuark',
-  'sis', 'evren', 'ag', 'superkume', 'grup', 'galaksi', 'kol']);
+  'sis', 'evren', 'ag', 'superkume', 'grup', 'galaksi', 'kol', 'gezegen', 'bolge', 'vadi', 'kasaba', 'bahce']);
 function mikroCiz(o, cx, cy, R, zaman) {
   if (mod === 2 || !MIKRO_TURLER.has(o.tur)) return false;
   switch (o.tur) {
@@ -418,6 +419,7 @@ function mikroCiz(o, cx, cy, R, zaman) {
   }
   if (o.tur === 'sis') { kapiCiz(o, cx, cy, R, zaman); return true; }
   let D = DURAK[o.tur];
+  if (D.evren0 && o.evren !== 0) return false;                          // yalnız bizim evrenimiz için görsel var
   if (D.tip) D = tipliDurak(o.tur, evrenOzellik(o.evren).galaksi);       // galaksi tipine göre farklı durak
   const sec = rastgeleUretec(nesneTohumu(o.evren, 500 + o.idx));
   const gorsel = D.varyant ? D.varyant[o.evren === 0 ? 0 : Math.floor(sec() * D.varyant.length)] : D.gorsel;
@@ -431,6 +433,7 @@ function mikroCiz(o, cx, cy, R, zaman) {
     const gAlfa = D.sonme && gorsel ? 1 - yumusak((R / GORSEL[gorsel].yaricap * dpr - D.sonme[0]) / D.sonme[1]) : 1;
     if (gorsel && gAlfa > 0.01) { const a1 = ctx.globalAlpha; ctx.globalAlpha = a1 * gAlfa; gorselCiz(gorsel, o.evren, cx, cy, R, don); ctx.globalAlpha = a1; }
     const buyutme = gorsel ? R / GORSEL[gorsel].yaricap * dpr : 0;
+    if (D.golge && gorsel) bulutGolgeleri(o, gorsel, cx, cy, R, zaman, D.golge);
     if (D.on) canliKatman(D.on, o, cx, cy, R, zaman, buyutme);
   }
   ctx.globalAlpha = a0;

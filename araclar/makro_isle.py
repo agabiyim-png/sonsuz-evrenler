@@ -68,4 +68,21 @@ for ad, f, yaricap, hedef in [('galaksi_cubuklu', 'galaksi-cubuklu-luna.png', 58
                               ('galaksi_eliptik', 'galaksi-eliptik-luna.png', 500, [800, 470]),
                               ('galaksi_duzensiz', 'galaksi-duzensiz-luna.png', 540, [1042, 733])]:
     a = yukle(f); kaydet(ad + '.webp', a, siyah_seffaf(a)); meta[ad] = dict(dosya=ad + '.webp', yaricap=yaricap, hedef=hedef)
+# Evren 0'ın yeryüzü: Dünya → Anadolu → vadi → Dereboğazı → çilek bahçesi (Makro V2-B)
+def kenar_dikdortgen(a, pay=160):                     # hedef kenara yakın olabileceği için daire değil, kenarlardan söndür
+    h, w, _ = a.shape; yy, xx = np.mgrid[0:h, 0:w]
+    d = np.minimum(np.minimum(xx, w - 1 - xx), np.minimum(yy, h - 1 - yy))
+    return np.clip(d / pay, 0, 1)
+a = yukle('dunya-luna.png'); kaydet('dunya.webp', a, daire_maske(a, 626, 620, 605))
+meta['dunya'] = dict(dosya='dunya.webp', yaricap=605, hedef=[705, 621])            # hedef: Kahramanmaraş civarı (yaklaşık)
+a = yukle('anadolu-luna.png'); kaydet('anadolu.webp', a, kenar_dikdortgen(a))
+meta['anadolu'] = dict(dosya='anadolu.webp', yaricap=627, hedef=[580, 640])        # hedef: ortadaki göl kıyısı (sonraki durak da bir göl)
+a = yukle('vadi-baraj-luna.png'); h, w, _ = a.shape; yy = np.mgrid[0:h, 0:w][0]
+gok = np.clip((yy - 200) / 180, 0, 1)                                              # eğik bakış: gökyüzü ve ufuk görünmesin
+kaydet('vadi.webp', a, kenar_dikdortgen(a) * gok)
+meta['vadi'] = dict(dosya='vadi.webp', yaricap=627, hedef=[960, 790])              # hedef: göl kıyısındaki köy
+a = yukle('kasaba-dereboğazi-luna.png'); kaydet('kasaba.webp', a, kenar_dikdortgen(a))
+meta['kasaba'] = dict(dosya='kasaba.webp', yaricap=627, hedef=[735, 760])          # hedef: bir evin bahçesi
+a = yukle('bahce-cilek-luna.png'); kaydet('bahce.webp', a, kenar_dikdortgen(a))
+meta['bahce'] = dict(dosya='bahce.webp', yaricap=627, hedef=[760, 830])            # hedef: çilek sıraları
 json.dump(meta, open(O + 'makro.json', 'w'), indent=1)

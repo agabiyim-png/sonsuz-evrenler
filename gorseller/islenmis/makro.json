@@ -347,5 +347,45 @@
    1042,
    733
   ]
+ },
+ "dunya": {
+  "dosya": "dunya.webp",
+  "yaricap": 605,
+  "hedef": [
+   705,
+   621
+  ]
+ },
+ "anadolu": {
+  "dosya": "anadolu.webp",
+  "yaricap": 627,
+  "hedef": [
+   580,
+   640
+  ]
+ },
+ "vadi": {
+  "dosya": "vadi.webp",
+  "yaricap": 627,
+  "hedef": [
+   960,
+   790
+  ]
+ },
+ "kasaba": {
+  "dosya": "kasaba.webp",
+  "yaricap": 627,
+  "hedef": [
+   735,
+   760
+  ]
+ },
+ "bahce": {
+  "dosya": "bahce.webp",
+  "yaricap": 627,
+  "hedef": [
+   760,
+   830
+  ]
  }
 }

@@ -43,6 +43,34 @@ Object.assign(DURAK, {
                                    on: { birim: ISIK_YILI_M, maske: [1e5, 1e5], isilti: ['#ffcf9a', 0.16],
                                          katmanlar: ['yildiz_yasli_1', 'yildiz_yasli_2', 'yildiz_yasli_3'] } } } },
 });
+// --- Evren 0'ın yeryüzü (Makro V2-B): Dünya'dan çilek bahçesine ---------------
+KATMAN.isik_tozu = { t: 2, adet: 1, yildiz: true, suzul: 0.5, tohum: 81, renkler: ['#fff3c4', '#ffe39a', '#ffd27a', '#fff9e6'] };
+Object.assign(DURAK, {
+  gezegen: { gorsel: 'dunya', evren0: true },
+  bolge:   { gorsel: 'anadolu', evren0: true, belirme: [-0.75, 0.45], golge: 7 },
+  vadi:    { gorsel: 'vadi', evren0: true, belirme: [-0.75, 0.45], golge: 5 },
+  kasaba:  { gorsel: 'kasaba', evren0: true, belirme: [-0.75, 0.45], golge: 3 },
+  bahce:   { gorsel: 'bahce', evren0: true, belirme: [-1.0, 0.6],
+             on: { birim: 1, maske: [40, 20], katmanlar: ['isik_tozu'] } },          // akşam ışığında süzülen tozlar
+});
+// Bulut gölgeleri: görselin üzerinde yavaşça kayan yumuşak gölgeler (görsel koordinatlarında, yakınlaştıkça büyür)
+function bulutGolgeleri(o, ad, cx, cy, R, zaman, adet) {
+  const g = GORSEL[ad], s = R / g.yaricap, r = rastgeleUretec(nesneTohumu(o.evren, 900 + o.idx));
+  const a0 = ctx.globalAlpha;
+  for (let i = 0; i < adet; i++) {
+    const gx = (r() * 1.4 - 0.2) * g.boyut + zaman * (6 + r() * 6), gy = r() * g.boyut, gr = (90 + r() * 160);
+    const x = cx + (((gx + 200) % (g.boyut + 400)) - 200 - g.hedef[0]) * s, y = cy + (gy - g.hedef[1]) * s, rr = gr * s;
+    if (x < -rr || x > W + rr || y < -rr || y > H + rr) continue;
+    const gg = ctx.createRadialGradient(x, y, 0, x, y, rr);
+    gg.addColorStop(0, 'rgba(10,20,35,0.22)'); gg.addColorStop(1, 'rgba(10,20,35,0)');
+    ctx.globalAlpha = a0; ctx.fillStyle = gg;
+    ctx.fillRect(Math.max(0, x - rr), Math.max(0, y - rr), Math.min(W, 2 * rr), Math.min(H, 2 * rr));
+  }
+  ctx.globalAlpha = a0;
+}
+// Kenarı ekrana girebilen tam dolu görsellerde üst durak biraz daha geç söner (boşluk siyah görünmesin)
+const GEC_SONME = new Set(['gezegen', 'bolge', 'vadi', 'kasaba']);
+const EVREN0_ADLARI = { gezegen: 'Dünya', bolge: 'Anadolu', vadi: 'Vadi', kasaba: 'Dereboğazı', bahce: 'Çilek bahçesi' };
 const tipCache = new Map();
 function tipliDurak(tur, tip) {
   const k = tur + ':' + tip;
@@ -52,6 +80,7 @@ function tipliDurak(tur, tip) {
 // Galaksi tipine göre durak adı: eliptik ve düzensiz galaksilerin "kolu" yoktur
 function nesneAdi(o) {
   if (!o) return '';
+  if (o.evren === 0 && EVREN0_ADLARI[o.tur]) return EVREN0_ADLARI[o.tur];
   if (o.tur === 'kol') {
     const t = evrenOzellik(o.evren).galaksi;
     if (t === 'eliptik') return 'Yıldız denizi';

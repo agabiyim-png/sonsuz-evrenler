@@ -16,17 +16,26 @@ rep('<title>Sonsuz Evrenler — Çirkin İskelet V0.1</title>', '<title>Sonsuz E
 rep('  #ipucu {', '''  #bolge { font-size: 12.5px; margin-top: 2px; }
   #ipucu {''')
 rep('<b>Sonsuz Evrenler — Çirkin İskelet V0.1</b><br>',
-    '<b>Sonsuz Evrenler — Kapı + Makro Dünya V1</b><br>"🌌 Kapı yolculuğu": atomun içinden yeni bir evrenin galaksisine.<br>"🔈 Ses" ile sesi aç. Elle de gezebilirsin:<br>')
+    '<b>Sonsuz Evrenler — Kapı + Makro Dünya V1</b><br>"🌍 Dünya\'dan bahçeye": uzaydan Dereboğazı\'ndaki çilek bahçesine.<br>"🌌 Kapı yolculuğu": atomun içinden yeni bir evrenin galaksisine.<br>"🔈 Ses" ile sesi aç. Elle de gezebilirsin:<br>')
 rep('  <div id="evren" class="soluk"></div>\n</div>',
     '  <div id="evren" class="soluk"></div>\n  <div id="bolge"></div>\n  <div id="olcum" class="soluk"></div>\n</div>')
 rep('  <button id="btnBasa">Başa dön</button>',
-    '  <button id="btnBasa">Başa dön</button>\n  <button id="btnKapi">🌌 Kapı yolculuğu</button>\n  <button id="btnMikro">🔬 Mikro yolculuk</button>\n  <button id="btnSes">🔈 Ses: kapalı</button>\n  <button id="btnMod" class="aktif">Mod: Canlı</button>')
+    '  <button id="btnBasa">Başa dön</button>\n  <button id="btnEv">🌍 Dünya\'dan bahçeye</button>\n  <button id="btnKapi">🌌 Kapı yolculuğu</button>\n  <button id="btnMikro">🔬 Mikro yolculuk</button>\n  <button id="btnSes">🔈 Ses: kapalı</button>\n  <button id="btnMod" class="aktif">Mod: Canlı</button>')
 rep("  { ad: 'Doku',                tur: 'doku',     e: -3.3  }, // ~0,5 mm",
     "  { ad: 'Doku',                tur: 'doku',     e: -4.3  }, // ~50 µm görüş alanı (Mikro Dünya V1)")
 # Evren 0 bizim evrenimiz: galaksisi Samanyolu, yani çubuklu sarmal (B-301, doğrulandı)
 rep("    galaksi: GALAKSI_TURLERI[Math.floor(r() * GALAKSI_TURLERI.length)],",
     "    galaksi: n === 0 ? (r(), 'çubuklu sarmal') : GALAKSI_TURLERI[Math.floor(r() * GALAKSI_TURLERI.length)],")
+# Makro V2-B: yeryüzü durakları Luna'nın görsellerine göre (Dünya → Anadolu → vadi → kasaba → bahçe)
+rep("  { ad: 'Bölge',                 tur: 'bolge',     e: 5.3   },\n  { ad: 'Kasaba',                tur: 'kasaba',    e: 3.5   },",
+    "  { ad: 'Bölge',                 tur: 'bolge',     e: 5.78  }, // ~600 km\n  { ad: 'Vadi',                  tur: 'vadi',      e: 4.2   }, // ~16 km\n  { ad: 'Kasaba',                tur: 'kasaba',    e: 3.1   }, // ~1,3 km")
+rep("    case 'bolge':\n", "    case 'bolge':\n    case 'vadi':\n")
+rep("bolge: [100, 30, 30], kasaba", "bolge: [100, 30, 30], vadi: [95, 30, 30], kasaba")
 rep("  let yazi = o.ad;", "  let yazi = nesneAdi(o);")
+rep("  if (o.tur === 'insan') yazi += ` — ${evrenOzellik(o.evren).isim}`;", "  if (o.tur === 'insan' && o.evren !== 0) yazi += ` — ${evrenOzellik(o.evren).isim}`;")
+rep("  if (o.tur === 'gezegen') yazi += ` (${evrenOzellik(o.evren).gezegen})`;", "  if (o.tur === 'gezegen' && o.evren !== 0) yazi += ` (${evrenOzellik(o.evren).gezegen})`;")
+rep("    const solma = 1 - yumusak((dSonraki + 0.3) / 0.3);",
+    "    const gec = o.evren === 0 && GEC_SONME.has(o.tur) ? 0.45 : 0;\n    const solma = 1 - yumusak((dSonraki + 0.3 - gec) / 0.3);")
 rep("  let ad = simdiki ? simdiki.ad : '';", "  let ad = nesneAdi(simdiki);")
 rep('// Her nesne türü için basit bir çizim. cx, cy = ekran merkezi; R = yarıçap (piksel)',
     modul + '\n// Her nesne türü için basit bir çizim. cx, cy = ekran merkezi; R = yarıçap (piksel)')
@@ -58,6 +67,10 @@ function yolculuk(baslangicE, durE) {          // bulunduğun döngüde (en az E
 }
 btn('btnMikro').onclick = () => yolculuk(-3.7, null);
 btn('btnKapi').onclick = () => yolculuk(-12.5, 19.5);
+btn('btnEv').onclick = () => {                 // Evren 0: Dünya'dan çilek bahçesine (bizim evren, döngü -1'in kozmik yarısı)
+  hedefP = P = -C + A + B + (KOZMIK[0].e - 7.9); durHedef = -C + A + B + (KOZMIK[0].e - 0.9);
+  hizIdx = 0; btn('btnHiz').textContent = 'Hız 1×'; otomatikAyarla(1);
+};
 btn('btnSes').onclick = () => sesAyarla(!SES.acik);
 btn('btnTohum').onclick = () => {""")
 rep("  tohumAyarla(t) { KOK = t; evrenOzellikCache.clear(); },",

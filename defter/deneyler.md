@@ -197,3 +197,14 @@ Her deney aynı şablonla yazılır: **Soru → Hipotez → Ne yapıldı → Nas
 - **Bilim defteri:** B-301 (Samanyolu çubuklu sarmal) ve B-302 (Güneş'in konumu) NASA kaynaklarıyla doğrulandı.
 - **Otomatik test:** Dört tip için galaksi → kol geçişleri hatasız, 41–60 kare/sn. Ekran görüntüleri: `deneyler/05-kapi-makro/galaksi-tipleri.png`.
 - **Dosya boyutu 10 MB.** Bir sonraki aşamada görselleri dosyanın dışına almak gerekecek (Makro V2 önerisinde).
+
+### D-005 güncellemesi (Makro V2-B: Dünya'dan çilek bahçesine, 2026-12-01 gece)
+
+- **Görseller:** G-018…G-022 (Luna). Yalnız Evren 0'da kullanılıyor; hayal evrenlerinde bu duraklar hâlâ yer tutucu.
+- **Yolculuk:** Dünya → Anadolu → Vadi (yeni durak) → Dereboğazı → Çilek bahçesi → (İnsan, yer tutucu). "🌍 Dünya'dan bahçeye" düğmesi yaklaşık 15 saniyede iner ve bahçede durur.
+- **Eğik perspektif:** Vadi panoramasında gökyüzü ve ufuk kodla gizlendi. Bahçenin eğikliği sorun çıkarmadı, çünkü yeni görsel bir öncekinin bulanıklaşmış hâli üzerine biniyor. Yeniden üretim gerekmedi.
+- **Boşluk sorunu ve çözümü:** Tam dolu görsellerde hedef nokta kenara yakınsa, üst durak sönünce kenarın ötesi siyah görünüyordu. Bu duraklarda üst durak artık biraz daha geç söner. Anadolu'nun hedefi kenardaki vadiden ortadaki göle alındı; bu, coğrafi doğruluktan bir ödün ama sonraki durak da göl olduğu için geçiş daha doğal.
+- **Canlılık:** Anadolu, vadi ve kasabada yavaşça kayan bulut gölgeleri; bahçede akşam ışığında süzülen ışık tozları.
+- **Adlar (Evren 0):** Dünya, Anadolu, Vadi, Dereboğazı, Çilek bahçesi. Evren 0'ın insanında artık uydurma bir ad (Mira) yok, sadece "İnsan" yazıyor.
+- **Otomatik test:** Hata yok, 58–60 kare/sn. Ekran görüntüleri: `deneyler/05-kapi-makro/dunyadan-bahceye.png`.
+- **Dosya boyutu 13,6 MB.** Yayın biçimi kararı (GitHub Pages ya da küçültme) artık acil.

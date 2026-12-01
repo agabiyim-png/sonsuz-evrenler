@@ -48,3 +48,7 @@ Atom altında 3 onluk uzunluğunda **yaratıcı bölge**. Burada gerçek bir öl
 | Bahçe | 1,5 | 30 m | Temsili (görüş alanı) |
 
 **"Temsili (görüş alanı)"**: Belirli bir nesnenin boyutu değil, o durakta ekranın kapsadığı alanın genişliği. Bunların doğrulanacak bir bilimsel değeri yok, ama yolculuğun ritmini belirliyorlar.
+
+### Makro V2-B değişiklikleri (2026-12-01)
+
+Evren 0'ın yeryüzü görsellerine uyum için: **Bölge** 5,3 → 5,78 (~600 km), **Vadi** eklendi 4,2 (~16 km), **Kasaba** 3,5 → 3,1 (~1,3 km). Hepsi temsili görüş alanıdır.
