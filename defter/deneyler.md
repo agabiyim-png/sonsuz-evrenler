@@ -132,3 +132,55 @@ Her deney aynı şablonla yazılır: **Soru → Hipotez → Ne yapıldı → Nas
 - Parça görselleri yarım çözünürlükte; ekranın %15'inden büyüdüklerinde sönüyorlar.
 
 **Sonuç / Karar:** Emmi'nin telefon testinden ve üçümüzün değerlendirmesinden sonra.
+
+---
+
+## D-005 — Kapı + Makro Dünya V1
+
+- **Tarih:** 2026-12-01 · **Dal:** `gelistirme/makro-dunya-v1` · **Dosya:** `deneyler/05-kapi-makro/index.html` (7,8 MB, internetsiz)
+- **Görseller:** G-006…G-013, S-004, S-005 (Luna) · **Kod:** İhtiyar Kurt · **Kararlar:** K-008…K-012
+- **Üretim:** `python3 araclar/makro_isle.py` → `python3 araclar/deney_05_kur.py deneyler/05-kapi-makro/index.html` (modüller: `araclar/mikro_modul.js`, `araclar/makro_modul.js`)
+
+**Soru:** Atomun içinden bilinmeyen bölgeye, oradan yeni bir evrene ve onun galaksi koluna kadar olan yolculuk kesintisiz ve anlamlı hissettirilebilir mi? Bilim ile hayal ekranda açıkça ayrılabilir mi?
+
+**Ne yapıldı:**
+- **Kapı:**
+  - *Susma:* Kuark alanı yavaşlar ve renksizleşir. Ölçek göstergesi "10⁻¹⁸ m'den küçük · ölçümler burada bitiyor", ardından "Ölçek: ?" olur. Eşik cümlesi belirip kaybolur. Ses incelip susar.
+  - *Örgü:* İç içe "oktavlar" halinde iplikler yavaşça uzayarak bir ağ örer. Yakınlaştıkça dışarı akar, içten yenileri doğar. Hafif, ince bir parıltı sesi duyulur.
+  - *Açılış:* Düğümler ışır, merkezde doğan ışığın içinden yeni evren büyür. Ses yeni evrenin tonunda yeniden doğar.
+  - Otomatik yolculuk köprüde yarı hızda ilerler.
+- **Makro:**
+  - Evren baloncuğu, kozmik ağ, süperküme, galaksi ve galaksi kolu görselleri hedef noktalarına hizalı ve bir öncekinin üzerine yumuşakça biniyor. Çok büyütülüp bulanıklaşan görsel söner.
+  - Galaksi grubu tamamen kodla: tohumdan gelen konumlarda Luna'nın galaksi parçaları.
+  - Galaksi kolunda parıldayan yıldızlar (üç oktav) ve bulutsu parçaları.
+- **Evrenlerin farklılaşması (tohumla, ek karmaşıklık olmadan):**
+  - Görsel değişkeni seçimi (2 evren, 3 ağ).
+  - Görselin döndürülmesi ve aynalanması.
+  - Renk tonu.
+  - Galaksi, yıldız ve parça kalabalığı (%45–100).
+  - Sesin tonu.
+  - Evren 0 her zaman sabittir ve döndürülmez.
+- **Dürüstlük dili (K-011):**
+  - "Bizim evrenimiz · bilimsel bilgiden esinlenen sanatsal temsil". Evren 0'ın dışarıdan görünüşü için ayrıca "dışarıdan bakış hayal edilmiştir" eklenir.
+  - "Bilinmeyen · ölçülemeyen bölge".
+  - "Hayal edilmiş evren · Evren n · kod". Bu bölgede ölçek amber renkte.
+- "🌌 Kapı yolculuğu": 10⁻¹²·⁵ m'den başlar, Evren 0'dan Evren 1'e geçer ve galaksi kolunda kendiliğinden durur (yaklaşık 50 saniye). "🔈 Ses" düğmesi sesi açar.
+
+**Otomatik test (headless, grafik kartı yok, 412×915):** Hata yok. Kapı yolculuğu boyunca 48–60 kare/sn; galaksi kolunda 39–45 kare/sn. **Telefonda ölçülmedi. Ses kulakla dinlenmedi** (test ortamında hoparlör yok; sadece hatasız çalıştığı doğrulandı).
+
+**Görsel sorunları ve kodla çözümleri:**
+- Sarmal galaksideki hedef işareti → galaksinin kendi kolundan yamayla silindi. Yakınlaşma noktası yamadaki doğal yıldız oluşum bölgesi.
+- Galaksi tipleri: Sadece sarmal görsel var. Motordaki 4 galaksi tipi V1'de "sarmal"a sabitlendi, yani her evrende sarmal galaksi görünür. Farklılık döndürme, aynalama ve renkten geliyor.
+- Tekrarlanan kozmik görseller → evrenler arası değişken olarak kullanıldı.
+- Evren B'nin çevresindeki yıldızlar → daire maskesiyle kesildi.
+
+**Eksikler ve açık noktalar:**
+1. **Telefon testi** (Mikro V1 ile birlikte hâlâ bekliyor).
+2. **Ses kulakla değerlendirilmeli:** Sesin seviyesi, tonu ve sessizliğin uzunluğu.
+3. **Galaksi tipleri:** Çubuklu sarmal, eliptik ve düzensiz galaksi görselleri yok (aşağıda istek listesi).
+4. **Evren 0 için gerçek görseller:** Şu an Evren 0 da Luna'nın sanatsal görsellerini kullanıyor. Gerçek gökyüzü görselleri (ESA/Webb, çoğu CC BY) ileride eklenebilir.
+5. **Bilim defteri:** Kozmik ölçekler dahil bütün sayılar hâlâ "Doğrulanmadı" (K-007).
+6. **Dosya boyutu 7,8 MB:** Telefonda açılış süresine bakılmalı. Gerekirse görseller ayrı dosyalara alınabilir ya da sıkıştırma artırılabilir.
+7. **Galaksi kolundan sonrası:** Yıldız mahallesi, gezegen ve insan hâlâ çirkin yer tutucu (Makro V2).
+
+**Sonuç / Karar:** Emmi'nin telefon ve ses testinden sonra.

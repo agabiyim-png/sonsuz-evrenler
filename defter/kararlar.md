@@ -11,6 +11,11 @@ Her kesinleşen karar buraya yazılır. Bir karar değişirse eski kayıt silinm
 | K-005 | 2026-12-01 | **Köprü 3 onluk uzunluğunda yaratıcı bir bölge.** Atom altında yaklaşık 10⁻¹⁸ m'den sonra ölçek "bilinmiyor" olarak gösterilir; yeni evren bu bölgenin içinden doğar. | Bilimin ölçemediği yerde gerçek bir sayı uydurmamak. Planck uzunluğuna kadar inilmiyor, çünkü 10⁻¹⁸ m ile 10⁻³⁵ m arası hakkında görüntülenebilecek bir şey bilinmiyor. | İhtiyar Kurt (V0.1) — tartışmaya açık |
 | K-006 | 2026-12-01 | **Çalışma düzeni:** `main` dalına doğrudan yazılmaz; her iş bir geliştirme dalında yapılır ve Pull Request ile incelenir. | Kaynak kod ve kararlar kalıcı ve geri alınabilir olsun. | Emmi, Luna |
 | K-007 | 2026-12-01 | **Bilimsel doğrulama kuralı:** Esere girecek her bilimsel cümle, `defter/bilim.md` içinde "doğrulandı" olarak işaretlenmeden yayınlanmaz. | İhtiyar Kurt'un, Luna'nın ve Emmi'nin önerileri dahil, hiçbir bilgi kaynaksız kabul edilmez. | Emmi, Luna, İhtiyar Kurt |
+| K-008 | 2026-12-01 | **Kapı + Makro Dünya V1:** Köprüden yeni evrene ve galaksi koluna kadar. Yıldız sisteminden insana kadar olan kısım Makro V2'de. | Kapı eserin kalbi; arkasında bir dünya olmadan denenemez. | Emmi, Luna (İhtiyar Kurt'un önerisi) |
+| K-009 | 2026-12-01 | **Evren 0 bizim gerçek evrenimizdir;** kapıdan sonraki evrenler hayal edilmiştir. | Tek bir gerçek ev, sonsuz sayıda olası evren. | Emmi, Luna |
+| K-010 | 2026-12-01 | **Kapı üç evreden oluşur:** Susma → Örgü → Açılış. Ses ve sessizlik geçişin parçasıdır. | Bilimin sustuğu yeri patlamayla değil, biçimin sürekliliğiyle hissettirmek. | Emmi, Luna (İhtiyar Kurt'un önerisi) |
+| K-011 | 2026-12-01 | **Dürüstlük dili:** Ekranda her an "Bizim evrenimiz", "Bilinmeyen" ya da "Hayal edilmiş evren" yazar; hayal bölgesinde ölçek göstergesi amber renktedir. | Bilim ile hayal açıkça ayrılsın. | Emmi, Luna |
+| K-012 | 2026-12-01 | **Eşik cümlesi:** "Bilginin bittiği yerde, ihtimaller başlar." | Felsefi bir cümle; K-007 kapsamında değil. | Luna |
 
 ## Açık sorular
 
