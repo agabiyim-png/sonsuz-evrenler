@@ -17,7 +17,9 @@ Hücreden atoma kadar olan yolculuk için gereken bütün görseller. Luna paket
 | No | Dosya | Durak | Durum |
 | --- | --- | --- | --- |
 | G-001 | `hucre-01-luna.png` | Hücre (~20 µm) | Bağlandı (Deney 03A/03B) |
-| G-002 | `mitokondri-01-luna.png` | Mitokondri (~1 µm) | Teknik olarak uygun, Mikro Dünya V1'de bağlanacak |
+| G-002 | `mitokondri-01-luna.png` | Mitokondri (~1 µm) | Bağlandı (Mikro Dünya V1) |
+
+**Durum (2026-12-01):** Paket A, B ve C teslim edildi ve hepsi Mikro Dünya V1'e bağlandı (D-004). Yeniden üretim gerekmedi; küçük uyumsuzluklar kodla çözüldü.
 
 ## Paket A — Ana duraklar
 

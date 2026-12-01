@@ -11,7 +11,7 @@ Yolculuğun her durağının yaklaşık gerçek boyutu. Motor (`motor/sonsuz-evr
 | İnsan | 0,23 | 1,7 m | Doğrulanmadı |
 | El | −0,7 | 20 cm | Doğrulanmadı |
 | Deri yüzeyi | −2,0 | 1 cm | Temsili (görüş alanı) |
-| Doku | −3,3 | 0,5 mm | Temsili (görüş alanı) |
+| Doku | −4,3 | 50 µm | Temsili (görüş alanı) — Mikro Dünya V1'de −3,3'ten değişti: doku görselindeki hücreler gerçek hücre boyunda (~20 µm) görünsün diye |
 | Hücre | −4,7 | 20 µm | Doğrulanmadı |
 | Mitokondri | −6,0 | 1 µm | Doğrulanmadı |
 | Ribozom | −7,6 | 25 nm | Doğrulanmadı |

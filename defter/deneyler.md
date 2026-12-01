@@ -104,3 +104,31 @@ Her deney aynı şablonla yazılır: **Soru → Hipotez → Ne yapıldı → Nas
 **Bilinen eksikler:** Sitoplazma hâlâ bilimin söylediğinden seyrek (B-106). Mitokondri hâlâ çirkin yer tutucu (Görsel 2 bekleniyor). Boyutlar bilim defterinde doğrulanmadı.
 
 **Sonuç / Karar:** Emmi'nin telefon testinden sonra.
+
+---
+
+## D-004 — Mikro Dünya V1: dokudan protonun içine
+
+- **Tarih:** 2026-12-01 · **Dal:** `gelistirme/mikro-dunya-v1` · **Dosya:** `deneyler/04-mikro-dunya/index.html` (3,7 MB, internetsiz)
+- **Görseller:** G-001…G-005, S-001…S-003 (Luna) · **Kod:** İhtiyar Kurt
+- **Üretim:** `python3 araclar/mikro_isle.py` → `python3 araclar/deney_04_kur.py deneyler/04-mikro-dunya/index.html` (modül: `araclar/mikro_modul.js`)
+
+**Soru:** Bütün mikro yolculuk (doku → hücre → mitokondri → ribozom → protein → atom → çekirdek → proton → kuarklar) görsel ile kodun birleşimiyle kesintisiz, canlı ve telefonda akıcı olabilir mi?
+
+**Ne yapıldı:**
+- 6 ana görsel, kendi "hedef" noktaları ekranın merkezine gelecek şekilde motora bağlandı. Hücre, dokudaki bir hücrenin üzerine yumuşakça bindiriliyor. Protein, ribozomdan çıkan zincirin ucunda doğuyor.
+- 54 parça görseli, gerçek boyutlarında (nm) ve tohumdan gelen konumlarda yüzüyor ve titreşiyor: veziküller, polizomlar, ribozomlar, ATP sentaz, mtDNA halkaları, proteinler. Bunlara ek olarak kodla çizilen metabolitler, iyonlar, su molekülleri (O + 2 H, ~104,5°) ve mikrotübüller var.
+- Ortamın rengi derinliğe göre değişiyor: sitoplazma → matriks → moleküler karanlık. Görsel bulanıklaşmaya başlayınca peçe iniyor.
+- Atom ve altı tamamen kodla çiziliyor: her karede yeniden örneklenen elektron olasılık bulutu (B-102), atomun içindeki boşluk, karbon-12 çekirdeği, üç değerlik kuarkı + gluon alanı + kuark–antikuark çiftleri, kaynayan gluon denizi.
+- Ölçek atlası: Doku −3,3 → −4,3 (50 µm görüş alanı).
+- "🔬 Mikro yolculuk": dokudan bilinmeyen bölgeye yaklaşık 30 saniyelik otomatik yolculuk. Mod: Canlı / Sadece görseller / Çirkin.
+
+**Otomatik test (headless, grafik kartı yok, 412×915):** Hata yok. Çoğu durakta 55–60 kare/sn. Mitokondri–ribozom arasında (10⁻⁶·⁴–10⁻⁷·⁸ m) 25–45 kare/sn. Ölçüm, darboğazın JavaScript değil yazılımla piksel çizimi olduğunu gösteriyor; gerçek telefonda grafik kartı bu işi yapacak. **Telefonda ölçülmedi.**
+
+**Bilinen eksikler ve bilimsel notlar:**
+- Kuark renkleri "renk yükü" kuralının temsilidir; kuarkların gerçek rengi yoktur. Çekirdekteki nükleon dizilimi temsilidir.
+- Hareket hızları gözle izlenebilsin diye çok yavaşlatıldı.
+- Başka bir evrene ilk girişte, her görselin renk döndürülmüş kopyası hazırlanırken kısa bir takılma olabilir.
+- Parça görselleri yarım çözünürlükte; ekranın %15'inden büyüdüklerinde sönüyorlar.
+
+**Sonuç / Karar:** Emmi'nin telefon testinden ve üçümüzün değerlendirmesinden sonra.
