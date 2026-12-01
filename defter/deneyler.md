@@ -44,3 +44,41 @@ Her deney aynı şablonla yazılır: **Soru → Hipotez → Ne yapıldı → Nas
 
 **Sonuç:** İncelemeden sonra yazılacak.
 **Karar:** İncelemeden sonra yazılacak.
+
+---
+
+## D-002 — Deney 03A: Katmanlı hücre (Aşama 3, katmanlı görseller kolu)
+
+- **Tarih:** 2026-12-01
+- **Dal:** `gelistirme/deney-03a-katmanli-hucre` (iskelet dalının üzerine)
+- **Dosya:** `deneyler/03a-katmanli-hucre/index.html` (iskeletin kopyası; `motor/` değişmedi)
+- **Görsel:** G-001 (Luna) · **Yapan:** İhtiyar Kurt · **İnceleyecek:** Luna (teknik), Emmi (deneyim)
+- **Not:** Yol haritasında Aşama 2'den önce yapıldı. Sıra değişikliği Emmi'nin onayıyla bir K kaydına yazılmalı.
+
+**Soru:** Tek bir yapay zekâ görseli, "Hücre" durağında motora takıldığında (1) iskeletin içinde düzgün çalışır mı, (2) yakınlaşırken ne zaman bulanıklaşır, (3) telefonda akıcı kalır mı?
+
+**Hipotez:** Görsel, hücre ekranı doldurduğunda keskin görünür. Hücre ile mitokondri arasındaki yaklaşık 20 katlık yakınlaşmanın ikinci yarısında bulanıklaşır. Tek görselle performans sorunu çıkmaz.
+
+**Ne yapıldı:**
+- Görsel dosyanın içine gömüldü (internet ve yan dosya gerekmez, K-004).
+- Yakınlaşma, görseldeki boş alanın merkezine iniyor (iskeletin mitokondrisi oraya oturuyor).
+- Küçültülmüş kopyalar (mipmap) ve ekrana sadece görünen parçanın çizimi.
+- Her evrende görselin renk tonu evrenin tonuna göre döndürülüyor (tohum sistemi korunuyor, K-003).
+- "Görsel: açık / kapalı" düğmesi, "Hücreye git" düğmesi ve ekranda ölçüm satırı (kare/sn ve görsel büyütme oranı).
+
+**İhtiyar Kurt'un otomatik testleri (headless Chrome, telefon boyutu 412×915):** ekran görüntüleri `deneyler/03a-katmanli-hucre/ilk-test-pano.png`
+- Sayfada hata yok. Evren 1'de renk döndürme çalışıyor; hazırlık yaklaşık 26 ms.
+- Büyütme oranı (1 görsel pikseli = kaç ekran pikseli): hücre ekranı doldurunca **1,6×** (keskin), 10⁻⁵·² m'de **5×** (yumuşak / suluboya gibi), 10⁻⁵·⁷ m'de **16×**, mitokondri ekranı doldururken **26×** (buzlu cam).
+- Bulanıklık en çok merkezdeki boş alanda görünüyor. Burası düz bir yüzey olduğu için bulanıklık yoğun bölgelere göre daha az rahatsız ediyor.
+- Test bilgisayarında yaklaşık 60 kare/sn. **Gerçek telefonda henüz denenmedi.**
+
+**İhtiyar Kurt'un ilk yorumu:** Tek görsel yaklaşık 3–5 kata kadar dayanıyor, sonrasında bir şey gerekiyor. Bilimsel olarak da merkezdeki alan fazla boş (B-106). İkisini birden çözecek aday: boş alana kodla üretilen, titreşen moleküller (hibrit yöntem).
+
+**Emmi'nin değerlendirmesi için sorular:**
+1. Telefonda kaç kare/sn görüyorsun? Hücre görünürken takılma oluyor mu?
+2. Hangi büyütme oranında "bulanık, rahatsız edici" dedin? (Ekrandaki ölçüm satırına bak.)
+3. Görsel açık ve kapalı karşılaştırması: Hücreye girme hissi değişti mi?
+4. Başka bir evrene geçince renkleri değişen hücre sana nasıl geldi?
+
+**Sonuç:** Emmi'nin telefon testinden sonra yazılacak.
+**Karar:** Emmi'nin telefon testinden sonra yazılacak.

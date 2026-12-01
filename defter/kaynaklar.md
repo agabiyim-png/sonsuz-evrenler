@@ -6,7 +6,7 @@ Esere giren her görsel, ses, veri ve kod parçası buraya kaynağı ve lisansı
 
 | No | Dosya | Tür | Kaynak | Lisans | Kim ekledi | Not |
 | --- | --- | --- | --- | --- | --- | --- |
-| — | Henüz kayıt yok | | | | | V0.1 hiçbir dış görsel ya da veri kullanmıyor; bütün şekiller kodla çiziliyor. |
+| G-001 | `gorseller/ham/hucre-01-luna.png` → `gorseller/islenmis/hucre-01.webp` | Yapay zekâ görseli (bilimsel bilgiden esinlenen sanatsal illüstrasyon) | Luna · ChatGPT Image Generation · 2026-12-01 · istemin tam metni: **Luna'dan bekleniyor** | OpenAI kullanım koşulları — **kontrol edilecek** | Luna (üretim), İhtiyar Kurt (işleme) | Ham: 1254×1254 PNG (istenen 2048 değil). İşleme: siyah dış alan şeffaf yapıldı, WebP %88. Deney 03A'da kullanılıyor. |
 
 ## Hatırlatmalar
 
