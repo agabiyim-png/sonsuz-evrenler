@@ -82,3 +82,25 @@ Her deney aynı şablonla yazılır: **Soru → Hipotez → Ne yapıldı → Nas
 
 **Sonuç:** Emmi'nin telefon testinden sonra yazılacak.
 **Karar:** Emmi'nin telefon testinden sonra yazılacak.
+
+---
+
+## D-003 — Deney 03B: Hibrit hücre (görsel + yaşayan katman)
+
+- **Tarih:** 2026-12-01 · **Dal:** `gelistirme/deney-03b-hibrit-hucre` · **Dosya:** `deneyler/03b-hibrit-hucre/index.html`
+- **Dayanak:** D-002'nin sonucu (tek görsel 3–5× büyütmeye kadar dayanıyor) ve Luna ile Emmi'nin hibrit yöntem onayı.
+
+**Soru:** Görselin üzerine kodla üretilen, ölçeğe bağlı ve titreşen yapılar eklenince bulanıklık kaybolur ve hücre "yaşıyor" gibi görünür mü?
+
+**Ne yapıldı:**
+- Görsel bulanıklaşmaya başladıkça (≈2,5× büyütmeden sonra) merkezdeki boşluğa sakin bir sitoplazma peçesi iniyor.
+- Gerçek ölçekte (µm) tanımlı üç katman, ekranda yeterince büyüdükçe beliriyor: veziküller (50–200 nm), ribozomlar (~25 nm), proteinler (3–10 nm). Ayrıca mikrotübüller (~25 nm kalınlık).
+- Konumlar tohumdan geliyor: Aynı yere dönünce aynı moleküller orada. Renkler Luna'nın görselinden ölçüldü ve başka evrenlerde görselle birlikte dönüyor.
+- Brown hareketi (temsili): Küçük yapılar daha hızlı titriyor. Atalet yok (B-105). Hareket hızı gerçek değil, gözle izlenebilsin diye yavaşlatıldı.
+- Mod düğmesi: Hibrit → Sadece görsel → Çirkin.
+
+**Otomatik test (headless, yazılımla çizim, 412×915):** Hata yok. 84–3.500 canlı yapı, 40–58 kare/sn. Gerçek telefonda GPU olduğu için daha iyi olabilir, ama ölçülmedi. Ekran görüntüleri: `deneyler/03b-hibrit-hucre/ilk-test-pano.png`
+
+**Bilinen eksikler:** Sitoplazma hâlâ bilimin söylediğinden seyrek (B-106). Mitokondri hâlâ çirkin yer tutucu (Görsel 2 bekleniyor). Boyutlar bilim defterinde doğrulanmadı.
+
+**Sonuç / Karar:** Emmi'nin telefon testinden sonra.
