@@ -50,13 +50,15 @@ Object.assign(DURAK, {
   bolge:   { gorsel: 'anadolu', belirme: [-0.75, 0.45], golge: 7, ayna: true },
   vadi:    { gorsel: 'vadi', belirme: [-0.75, 0.45], golge: 5, ayna: true },
   kasaba:  { gorsel: 'kasaba', belirme: [-0.75, 0.45], golge: 3, ayna: true },
-  bahce:   { gorsel: 'bahce', belirme: [-1.15, 0.55], ayna: true,
+  // Bahçe: Evren 0'da Dereboğazı; hayal evrenlerinde iki ışıklı bahçeden biri (kendi renklerinde, aynasız: insan görseliyle hizalı)
+  bahce:   { varyant: ['bahce'], hayal: ['bahce_h1', 'bahce_h2'], renkSabit: true, belirme: [-1.15, 0.55],
              on: { birim: 1, maske: [8, 6], katmanlar: ['isik_tozu'] } },             // güneşte süzülen tozlar
   // İnsan, el ve deri her evrende doğal renginde: her evrenin sonunda bizim gibi bir insan
   insan:   { gorsel: 'insan', belirme: [-0.6, 0.4], renkSabit: true,
              on: { birim: 1, maske: [3, 2], katmanlar: ['isik_tozu'] } },
   el:      { gorsel: 'el', belirme: [-0.7, 0.45], renkSabit: true },
   deri:    { gorsel: 'deri', belirme: [-0.8, 0.5], renkSabit: true },
+  epidermis: { gorsel: 'epidermis', belirme: [-0.75, 0.5], renkSabit: true },
 });
 // Bulut gölgeleri: görselin üzerinde yavaşça kayan yumuşak gölgeler (görsel koordinatlarında, yakınlaştıkça büyür)
 function bulutGolgeleri(o, ad, cx, cy, R, zaman, adet) {
@@ -74,7 +76,7 @@ function bulutGolgeleri(o, ad, cx, cy, R, zaman, adet) {
   ctx.globalAlpha = a0;
 }
 // Kenarı ekrana girebilen tam dolu görsellerde üst durak biraz daha geç söner (boşluk siyah görünmesin)
-const GEC_SONME = new Set(['gezegen', 'bolge', 'vadi', 'kasaba', 'bahce', 'insan', 'el']);
+const GEC_SONME = new Set(['gezegen', 'bolge', 'vadi', 'kasaba', 'bahce', 'insan', 'el', 'deri', 'epidermis']);
 const EVREN0_ADLARI = { gezegen: 'Dünya', bolge: 'Anadolu', vadi: 'Vadi', kasaba: 'Dereboğazı', bahce: 'Çilek bahçesi' };
 const tipCache = new Map();
 function tipliDurak(tur, tip) {

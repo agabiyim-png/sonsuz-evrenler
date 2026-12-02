@@ -417,7 +417,7 @@ function kuarkCiz(o, cx, cy, R, zaman) {                 // protonun içi: kayna
 
 // --- Dağıtıcı: nesneCiz bunu önce çağırır ---------------------------------
 const MIKRO_TURLER = new Set(['doku', 'hucre', 'organel', 'ribozom', 'protein', 'atom', 'bosluk', 'cekirdek', 'proton', 'kuark',
-  'sis', 'evren', 'ag', 'superkume', 'grup', 'galaksi', 'kol', 'gezegen', 'bolge', 'vadi', 'kasaba', 'bahce', 'insan', 'el', 'deri']);
+  'sis', 'evren', 'ag', 'superkume', 'grup', 'galaksi', 'kol', 'gezegen', 'bolge', 'vadi', 'kasaba', 'bahce', 'insan', 'el', 'deri', 'epidermis']);
 function mikroCiz(o, cx, cy, R, zaman) {
   if (mod === 2 || !MIKRO_TURLER.has(o.tur)) return false;
   switch (o.tur) {
@@ -433,7 +433,8 @@ function mikroCiz(o, cx, cy, R, zaman) {
   if (D.evren0 && o.evren !== 0) return false;                          // yalnız bizim evrenimiz için görsel var
   if (D.tip) D = tipliDurak(o.tur, o.evren === 0 && D.tip0 ? D.tip0 : evrenOzellik(o.evren)[D.tipAlan || 'galaksi']);   // tipe göre farklı durak
   const sec = rastgeleUretec(nesneTohumu(o.evren, 500 + o.idx));
-  const gorsel = D.varyant ? D.varyant[o.evren === 0 ? 0 : Math.floor(sec() * D.varyant.length)] : D.gorsel;
+  const vl = o.evren !== 0 && D.hayal ? D.hayal : D.varyant;
+  const gorsel = vl ? vl[o.evren === 0 ? 0 : Math.floor(sec() * vl.length)] : D.gorsel;
   const don = o.evren === 0 ? null : D.don ? { aci: sec() * 6.2832, ayna: sec() < 0.5 } : D.ayna ? { aci: 0, ayna: true } : null;   // Evren 0 (bizim evren) sabit
   if (gorsel && !hazir(gorsel)) return false;
   const a0 = ctx.globalAlpha;

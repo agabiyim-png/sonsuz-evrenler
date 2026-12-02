@@ -257,3 +257,12 @@ Her deney aynı şablonla yazılır: **Soru → Hipotez → Ne yapıldı → Nas
 **Fark edilen ama sonraki adıma (geçiş iyileştirmeleri) bırakılan:** Uzun ve dar telefon ekranında, tam dolu görsellerin (vadi, kasaba) üst ve alt kenarı bir süre görünüyor; arkada bir önceki görselin bulanık hâli kalıyor.
 
 **Sonuç / Karar:** Emmi'nin ayrıntılı telefon testinden sonra.
+
+### D-006 güncellemesi (H-001…H-005, 2026-12-02)
+
+- **Bahçe → insan:** Bahçelerin yakınlaşma noktası artık insanın açık avucu, yani insan görselinin hedefiyle aynı el. Bahçedeki insan, insan görselindeki insanla aynı boyda görünecek şekilde ölçeklendi (kol açıklığına göre). Kıyafet uyumsuzluğu giderildi (G-039).
+- **Hayal evrenlerinin bahçesi:** İki ışıklı bahçeden biri (G-038, G-040), kendi renklerinde ve aynalanmadan.
+- **Deri → epidermis → doku:** Yeni "Epidermis" durağı (~200 µm, 10⁻³·⁷ m). Hücreleri ~15 µm görünüyor, dokuya bir hücrenin içinden geçiliyor.
+- **Okyanus gezegeni:** Tam çözünürlüklü yeni görsel (G-042).
+- **Düzeltme:** Tam dolu görsellerde üst durağın geç sönmesi artık bütün evrenlerde (önce yalnız Evren 0'daydı). Hayal evrenlerinde bahçe ve insan geçişindeki siyah boşluklar bu yüzdendi.
+- **Otomatik test:** Üç evrende bahçeden hücreye; hata yok, 46–55 kare/sn. Ekran görüntüleri: `deneyler/05-kapi-makro/bahceden-dokuya.png`.

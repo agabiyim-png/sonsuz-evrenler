@@ -387,10 +387,10 @@
  },
  "bahce": {
   "dosya": "bahce.webp",
-  "yaricap": 627,
+  "yaricap": 657,
   "hedef": [
-   629,
-   660
+   757,
+   520
   ]
  },
  "insan": {
@@ -503,16 +503,40 @@
  },
  "gz_okyanus": {
   "dosya": "gz_okyanus.webp",
-  "yaricap": 240,
+  "yaricap": 610,
   "hedef": [
-   200,
-   230
+   720,
+   600
   ],
   "disk": [
-   256,
-   256,
-   240
+   627,
+   627,
+   610
   ],
-  "boyut": 512
+  "boyut": 1254
+ },
+ "bahce_h1": {
+  "dosya": "bahce_h1.webp",
+  "yaricap": 882,
+  "hedef": [
+   796,
+   474
+  ]
+ },
+ "bahce_h2": {
+  "dosya": "bahce_h2.webp",
+  "yaricap": 930,
+  "hedef": [
+   803,
+   443
+  ]
+ },
+ "epidermis": {
+  "dosya": "epidermis.webp",
+  "yaricap": 627,
+  "hedef": [
+   594,
+   470
+  ]
  }
 }

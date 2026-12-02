@@ -48,6 +48,11 @@ Esere giren her görsel, ses, veri ve kod parçası buraya kaynağı ve lisansı
 | G-035 | `gorseller/ham/insan-luna.png` | Yapay zekâ görseli | Luna · ChatGPT Image Generation · 2026-12-02 · istem: **kayıtlı değil** | OpenAI kullanım koşulları — **kontrol edilecek** | Luna | 1254×1254. Çimenlerde uzanan insan (yapay zekâ ile üretilmiş, gerçek bir kişi değil). Yakınlaşma açık avuca. |
 | G-036 | `gorseller/ham/el-luna.png` | Yapay zekâ görseli | Luna · ChatGPT Image Generation · 2026-12-02 · istem: **kayıtlı değil** | OpenAI kullanım koşulları — **kontrol edilecek** | Luna | 1254×1254. Açık avuç içi. |
 | G-037 | `gorseller/ham/deri-luna.png` | Yapay zekâ görseli | Luna · ChatGPT Image Generation · 2026-12-02 · istem: **kayıtlı değil** | OpenAI kullanım koşulları — **kontrol edilecek** | Luna | 1254×1254. Avuç derisi, stilize makro. |
+| G-038 | `gorseller/ham/bahce-hayal-1-luna.png` | Yapay zekâ görseli | Luna · ChatGPT Image Generation · 2026-12-02 · istem: **kayıtlı değil** | OpenAI kullanım koşulları — **kontrol edilecek** | Luna | 1254×1254. H-001: ışıklı hayal bahçesi. |
+| G-039 | `gorseller/ham/bahce-dunya-2-luna.png` | Yapay zekâ görseli | Luna · ChatGPT Image Generation · 2026-12-02 · istem: **kayıtlı değil** | OpenAI kullanım koşulları — **kontrol edilecek** | Luna | 1254×1254. H-003: Dereboğazı bahçesi, kıyafet insan görseline uygun. G-034 yerine kullanılıyor. |
+| G-040 | `gorseller/ham/bahce-hayal-2-luna.png` | Yapay zekâ görseli | Luna · ChatGPT Image Generation · 2026-12-02 · istem: **kayıtlı değil** | OpenAI kullanım koşulları — **kontrol edilecek** | Luna | 1254×1254. H-002: kristalli hayal bahçesi. |
+| G-041 | `gorseller/ham/epidermis-luna.png` | Yapay zekâ görseli | Luna · ChatGPT Image Generation · 2026-12-02 · istem: **kayıtlı değil** | OpenAI kullanım koşulları — **kontrol edilecek** | Luna | 1254×1254. H-004: deri kesiti (epidermis); deri ile doku arasına yeni durak. |
+| G-042 | `gorseller/ham/gezegen-okyanus-2-luna.png` | Yapay zekâ görseli | Luna · ChatGPT Image Generation · 2026-12-02 · istem: **kayıtlı değil** | OpenAI kullanım koşulları — **kontrol edilecek** | Luna | 1254×1254. H-005: okyanus gezegeni, tam çözünürlük. Toplu görselden kesilen disk yerine. |
 
 ## Hatırlatmalar
 

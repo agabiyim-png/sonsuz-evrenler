@@ -89,7 +89,6 @@ meta['bahce'] = dict(dosya='bahce.webp', yaricap=627, hedef=[760, 830])         
 # Eskiler (eğik vadi, ilk kasaba, çilek terası) yerine bunlar kullanılıyor: hepsi tam yukarıdan ve insan bahçenin ortasında.
 for ad, f, hedef in [('vadi', 'vadi-2-luna.png', [770, 330]),        # gölün kıyısındaki köy
                      ('kasaba', 'kasaba-dereboğazi-2-luna.png', [660, 700]),
-                     ('bahce', 'bahce-2-luna.png', [629, 660]),       # bahçede uzanan insan
                      ('insan', 'insan-luna.png', [1120, 245]),        # açık avuç
                      ('el', 'el-luna.png', [580, 650]),               # avuç içi
                      ('deri', 'deri-luna.png', [627, 627])]:
@@ -109,8 +108,13 @@ for ad, f, cx, cy, R, hedef in [('gz_col', 'gezegen-col-luna.png', 621, 617, 598
                                 ('gz_orman', 'gezegen-orman-luna.png', 622, 612, 600, [720, 560]),
                                 ('ay', 'uydu-ay-luna.png', 621, 616, 583, [621, 616])]:
     disk_kaydet(ad, yukle(f), cx, cy, R, hedef)
-# Okyanus gezegeni yalnız toplu görselde var: sol üstteki diski kes (≈500 px, büyütmeden)
-a = yukle('gezegen-atlas-a-luna.png')[0:512, 0:512]
-a = np.pad(a, ((4, 0), (2, 0), (0, 0)))[:512, :512]
-disk_kaydet('gz_okyanus', a, 256, 256, 240, [200, 230])
+disk_kaydet('gz_okyanus', yukle('gezegen-okyanus-2-luna.png'), 627, 627, 610, [720, 600])   # H-005 (tam çözünürlük)
+# H-001…H-004: bahçeler. Hedef: insanın görselin sağındaki açık avucu (insan görselinin hedefiyle aynı el).
+# yaricap: bahçedeki insan, insan görselindeki insanla aynı boyda görünsün (kol açıklığına göre)
+for ad, f, yaricap, hedef in [('bahce', 'bahce-dunya-2-luna.png', 657, [757, 520]),
+                              ('bahce_h1', 'bahce-hayal-1-luna.png', 882, [796, 474]),
+                              ('bahce_h2', 'bahce-hayal-2-luna.png', 930, [803, 443])]:
+    a = yukle(f); kaydet(ad + '.webp', a, kenar_dikdortgen(a)); meta[ad] = dict(dosya=ad + '.webp', yaricap=yaricap, hedef=hedef)
+a = yukle('epidermis-luna.png'); kaydet('epidermis.webp', a, kenar_dikdortgen(a))
+meta['epidermis'] = dict(dosya='epidermis.webp', yaricap=627, hedef=[594, 470])       # dikenli katmanda bir hücre
 json.dump(meta, open(O + 'makro.json', 'w'), indent=1)

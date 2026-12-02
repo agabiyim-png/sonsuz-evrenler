@@ -62,12 +62,14 @@ rep("bolge: [100, 30, 30], kasaba", "bolge: [100, 30, 30], vadi: [95, 30, 30], k
 # Paket D: bahçede uzanan insan ~1,7 m; bahçe görüş alanı ~7 m; el ~22 cm
 rep("  { ad: 'Bahçe',                 tur: 'bahce',     e: 1.5   },", "  { ad: 'Bahçe',                 tur: 'bahce',     e: 0.85  }, // ~7 m")
 rep("  { ad: 'El',                  tur: 'el',       e: -0.7  }, // ~20 cm", "  { ad: 'El',                  tur: 'el',       e: -0.65 }, // ~22 cm")
+# H-004: deri ile doku arasına epidermis (~200 µm; hücreler ~15 µm görünsün)
+rep("  { ad: 'Deri yüzeyi',         tur: 'deri',     e: -2.0  }, // ~1 cm", "  { ad: 'Deri yüzeyi',         tur: 'deri',     e: -2.0  }, // ~1 cm\n  { ad: 'Epidermis',           tur: 'epidermis', e: -3.7 }, // ~200 µm")
 rep("  let yazi = o.ad;", "  let yazi = nesneAdi(o);")
 rep("  if (simdiki && simdiki.tur === 'insan') ad += ' — ' + evrenOzellik(simdiki.evren).isim;", "  if (simdiki && simdiki.tur === 'insan' && simdiki.evren !== 0) ad += ' — ' + evrenOzellik(simdiki.evren).isim;")
 rep("  if (o.tur === 'insan') yazi += ` — ${evrenOzellik(o.evren).isim}`;", "  if (o.tur === 'insan' && o.evren !== 0) yazi += ` — ${evrenOzellik(o.evren).isim}`;")
 rep("  if (o.tur === 'gezegen') yazi += ` (${evrenOzellik(o.evren).gezegen})`;", "  if (o.tur === 'gezegen' && o.evren !== 0) yazi += ` (${evrenOzellik(o.evren).gezegen})`;")
 rep("    const solma = 1 - yumusak((dSonraki + 0.3) / 0.3);",
-    "    const gec = o.evren === 0 && GEC_SONME.has(o.tur) ? 0.45 : 0;\n    const solma = 1 - yumusak((dSonraki + 0.3 - gec) / 0.3);")
+    "    const gec = GEC_SONME.has(o.tur) ? 0.45 : 0;\n    const solma = 1 - yumusak((dSonraki + 0.3 - gec) / 0.3);")
 rep("  let ad = simdiki ? simdiki.ad : '';", "  let ad = nesneAdi(simdiki);")
 rep('// Her nesne türü için basit bir çizim. cx, cy = ekran merkezi; R = yarıçap (piksel)',
     modul + '\n// Her nesne türü için basit bir çizim. cx, cy = ekran merkezi; R = yarıçap (piksel)')
