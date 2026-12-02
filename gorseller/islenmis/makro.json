@@ -373,24 +373,48 @@
   "dosya": "vadi.webp",
   "yaricap": 627,
   "hedef": [
-   960,
-   790
+   770,
+   330
   ]
  },
  "kasaba": {
   "dosya": "kasaba.webp",
   "yaricap": 627,
   "hedef": [
-   735,
-   760
+   660,
+   700
   ]
  },
  "bahce": {
   "dosya": "bahce.webp",
   "yaricap": 627,
   "hedef": [
-   760,
-   830
+   629,
+   660
+  ]
+ },
+ "insan": {
+  "dosya": "insan.webp",
+  "yaricap": 627,
+  "hedef": [
+   1120,
+   245
+  ]
+ },
+ "el": {
+  "dosya": "el.webp",
+  "yaricap": 627,
+  "hedef": [
+   580,
+   650
+  ]
+ },
+ "deri": {
+  "dosya": "deri.webp",
+  "yaricap": 627,
+  "hedef": [
+   627,
+   627
   ]
  },
  "yildiz": {

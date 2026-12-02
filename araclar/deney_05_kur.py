@@ -22,11 +22,11 @@ rep('<title>Sonsuz Evrenler — Çirkin İskelet V0.1</title>', '<title>Sonsuz E
 rep('  #ipucu {', '''  #bolge { font-size: 12.5px; margin-top: 2px; }
   #ipucu {''')
 rep('<b>Sonsuz Evrenler — Çirkin İskelet V0.1</b><br>',
-    '<b>Sonsuz Evrenler — Kapı + Makro Dünya V1</b><br>"🌍 Eve dönüş": yıldızların arasından Dereboğazı\'ndaki çilek bahçesine.<br>"🌌 Kapı yolculuğu": atomun içinden yeni bir evrenin gezegenine.<br>"🔈 Ses" ile sesi aç. Elle de gezebilirsin:<br>')
+    '<b>Sonsuz Evrenler — Kapı + Makro Dünya V1</b><br>"♾️ Sonsuz yolculuk": durmadan içeri, evrenden evrene.<br>"🌍 Eve dönüş": yıldızların arasından bahçedeki insana.<br>"🌌 Kapı yolculuğu": atomun içinden yeni bir evrenin gezegenine.<br>"🔈 Ses" ile sesi aç. Elle de gezebilirsin:<br>')
 rep('  <div id="evren" class="soluk"></div>\n</div>',
     '  <div id="evren" class="soluk"></div>\n  <div id="bolge"></div>\n  <div id="olcum" class="soluk"></div>\n</div>')
 rep('  <button id="btnBasa">Başa dön</button>',
-    '  <button id="btnBasa">Başa dön</button>\n  <button id="btnEv">🌍 Eve dönüş</button>\n  <button id="btnKapi">🌌 Kapı yolculuğu</button>\n  <button id="btnMikro">🔬 Mikro yolculuk</button>\n  <button id="btnSes">🔈 Ses: kapalı</button>\n  <button id="btnMod" class="aktif">Mod: Canlı</button>')
+    '  <button id="btnBasa">Başa dön</button>\n  <button id="btnSonsuz" class="aktif">♾️ Sonsuz yolculuk</button>\n  <button id="btnEv">🌍 Eve dönüş</button>\n  <button id="btnKapi">🌌 Kapı yolculuğu</button>\n  <button id="btnMikro">🔬 Mikro yolculuk</button>\n  <button id="btnSes">🔈 Ses: kapalı</button>\n  <button id="btnMod" class="aktif">Mod: Canlı</button>')
 rep("  { ad: 'Doku',                tur: 'doku',     e: -3.3  }, // ~0,5 mm",
     "  { ad: 'Doku',                tur: 'doku',     e: -4.3  }, // ~50 µm görüş alanı (Mikro Dünya V1)")
 # Evren 0 bizim evrenimiz: galaksisi Samanyolu, yani çubuklu sarmal (B-301, doğrulandı)
@@ -37,7 +37,11 @@ rep("  { ad: 'Bölge',                 tur: 'bolge',     e: 5.3   },\n  { ad: 'K
     "  { ad: 'Bölge',                 tur: 'bolge',     e: 5.78  }, // ~600 km\n  { ad: 'Vadi',                  tur: 'vadi',      e: 4.2   }, // ~16 km\n  { ad: 'Kasaba',                tur: 'kasaba',    e: 3.1   }, // ~1,3 km")
 rep("    case 'bolge':\n", "    case 'bolge':\n    case 'vadi':\n")
 rep("bolge: [100, 30, 30], kasaba", "bolge: [100, 30, 30], vadi: [95, 30, 30], kasaba")
+# Paket D: bahçede uzanan insan ~1,7 m; bahçe görüş alanı ~7 m; el ~22 cm
+rep("  { ad: 'Bahçe',                 tur: 'bahce',     e: 1.5   },", "  { ad: 'Bahçe',                 tur: 'bahce',     e: 0.85  }, // ~7 m")
+rep("  { ad: 'El',                  tur: 'el',       e: -0.7  }, // ~20 cm", "  { ad: 'El',                  tur: 'el',       e: -0.65 }, // ~22 cm")
 rep("  let yazi = o.ad;", "  let yazi = nesneAdi(o);")
+rep("  if (simdiki && simdiki.tur === 'insan') ad += ' — ' + evrenOzellik(simdiki.evren).isim;", "  if (simdiki && simdiki.tur === 'insan' && simdiki.evren !== 0) ad += ' — ' + evrenOzellik(simdiki.evren).isim;")
 rep("  if (o.tur === 'insan') yazi += ` — ${evrenOzellik(o.evren).isim}`;", "  if (o.tur === 'insan' && o.evren !== 0) yazi += ` — ${evrenOzellik(o.evren).isim}`;")
 rep("  if (o.tur === 'gezegen') yazi += ` (${evrenOzellik(o.evren).gezegen})`;", "  if (o.tur === 'gezegen' && o.evren !== 0) yazi += ` (${evrenOzellik(o.evren).gezegen})`;")
 rep("    const solma = 1 - yumusak((dSonraki + 0.3) / 0.3);",
@@ -73,8 +77,11 @@ function yolculuk(baslangicE, durE) {          // bulunduğun döngüde (en az E
 }
 btn('btnMikro').onclick = () => yolculuk(-3.7, null);
 btn('btnKapi').onclick = () => yolculuk(-12.5, 6.4);
+btn('btnSonsuz').onclick = () => {             // ♾️ durmadan: insandan içeri, kapıdan yeni evrene, oradan yeni bir insana ...
+  hedefP = P = Math.max(0, Math.floor(P / C)) * C - 0.3; durHedef = null; hizIdx = 1; btn('btnHiz').textContent = 'Hız 4×'; otomatikAyarla(1);
+};
 btn('btnEv').onclick = () => {                 // Evren 0: yıldız mahallesinden çilek bahçesine (bizim evren, döngü -1'in kozmik yarısı)
-  hedefP = P = -C + A + B + (KOZMIK[0].e - 18.3); durHedef = -C + A + B + (KOZMIK[0].e - 0.9);
+  hedefP = P = -C + A + B + (KOZMIK[0].e - 18.3); durHedef = -C + A + B + (KOZMIK[0].e - INSAN_E) - 0.05;
   hizIdx = 0; btn('btnHiz').textContent = 'Hız 1×'; otomatikAyarla(1);
 };
 btn('btnSes').onclick = () => sesAyarla(!SES.acik);

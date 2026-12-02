@@ -225,3 +225,14 @@ Her deney aynı şablonla yazılır: **Soru → Hipotez → Ne yapıldı → Nas
 - **Yayın (K-015):** Görseller gerektiğinde yükleniyor, açılıştan sonra arkadan sırayla iniyor.
 - **Otomatik test:** Hata yok, 56–60 kare/sn. Ekran görüntüleri: `deneyler/05-kapi-makro/yildiz-sistemi.png`.
 - **Bilinen eksikler:** Yıldız görseli (G-023) yalnız küçük bir disk olarak görünüyor, çünkü yolculuk yıldızın 1 AB yakınından geçiyor. Hayal evrenlerinde gezegen yüzeyinin altı hâlâ yer tutucu (Paket C). Gezegen bilgileri (yörünge uzaklıkları, Ay uzaklığı) bilim defterinde doğrulanmadı.
+
+### D-005 güncellemesi (Döngü kapandı, 2026-12-02)
+
+- **Görseller:** G-032…G-037 (Luna, Paket B ve D, ikinci teslim). Yeni vadi, kasaba ve bahçe tam yukarıdan bakışlı olduğu için eskilerinin yerine kullanıldı; eski görseller depoda duruyor.
+- **Tam döngü:** … → Dünya → Anadolu → Vadi → Dereboğazı → Çilek bahçesi → İnsan → El → Deri → Doku → Hücre → … → kapı → yeni evren → … → yeni bir insan → …
+- **Ölçek:** Bahçe 1,5 → 0,85 (~7 m; bahçedeki insan ~1,7 m görünsün), El −0,7 → −0,65.
+- **Geçişler:** Bahçe kasabanın içinde daha erken beliriyor. Deri sönmüyor, doku derinin içinde açılıyor (önce siyah bir boşluk vardı).
+- **K-016:** İnsan, el, deri her evrende doğal renkli; hayal evrenlerinin yeryüzü geçici olarak Evren 0'ın görselleri (aynalı, renkli).
+- **"♾️ Sonsuz yolculuk":** Durmadan içeri, 4× hızda (bir evren ≈ 25 sn).
+- **Otomatik test:** İki evren boyunca hata yok, 45–60 kare/sn. Ekran görüntüleri: `deneyler/05-kapi-makro/tam-dongu.png`.
+- **Yayın:** https://agabiyim-png.github.io/sonsuz-evrenler/ (`gh-pages` dalı).

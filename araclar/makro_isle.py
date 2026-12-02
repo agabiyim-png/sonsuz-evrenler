@@ -85,6 +85,15 @@ a = yukle('kasaba-dereboğazi-luna.png'); kaydet('kasaba.webp', a, kenar_dikdort
 meta['kasaba'] = dict(dosya='kasaba.webp', yaricap=627, hedef=[735, 760])          # hedef: bir evin bahçesi
 a = yukle('bahce-cilek-luna.png'); kaydet('bahce.webp', a, kenar_dikdortgen(a))
 meta['bahce'] = dict(dosya='bahce.webp', yaricap=627, hedef=[760, 830])            # hedef: çilek sıraları
+# Paket B ve D (ikinci teslim): yukarıdan bakışlı vadi, camili Dereboğazı, ortasında insan olan bahçe, insan, el, deri.
+# Eskiler (eğik vadi, ilk kasaba, çilek terası) yerine bunlar kullanılıyor: hepsi tam yukarıdan ve insan bahçenin ortasında.
+for ad, f, hedef in [('vadi', 'vadi-2-luna.png', [770, 330]),        # gölün kıyısındaki köy
+                     ('kasaba', 'kasaba-dereboğazi-2-luna.png', [660, 700]),
+                     ('bahce', 'bahce-2-luna.png', [629, 660]),       # bahçede uzanan insan
+                     ('insan', 'insan-luna.png', [1120, 245]),        # açık avuç
+                     ('el', 'el-luna.png', [580, 650]),               # avuç içi
+                     ('deri', 'deri-luna.png', [627, 627])]:
+    a = yukle(f); kaydet(ad + '.webp', a, kenar_dikdortgen(a)); meta[ad] = dict(dosya=ad + '.webp', yaricap=627, hedef=hedef)
 # Paket A: yıldız, gezegenler, uydu. disk: görseldeki gezegen diskinin merkezi ve yarıçapı (piksel)
 def disk_kaydet(ad, a, cx, cy, R, hedef, boyut=None):
     kaydet(ad + '.webp', a, daire_maske(a, cx, cy, R), boyut=boyut)

@@ -42,6 +42,12 @@ Esere giren her görsel, ses, veri ve kod parçası buraya kaynağı ve lisansı
 | G-029 | `gorseller/ham/gezegen-atlas-b-luna.png` | Yapay zekâ görseli | Luna · ChatGPT Image Generation · 2026-12-01 · istem: **kayıtlı değil** | OpenAI kullanım koşulları — **kontrol edilecek** | Luna | İkinci toplu görsel; kullanılmadı (tekli görseller daha keskin). |
 | G-030 | `gorseller/ham/uydu-ay-luna.png` | Yapay zekâ görseli | Luna · ChatGPT Image Generation · 2026-12-01 · istem: **kayıtlı değil** | OpenAI kullanım koşulları — **kontrol edilecek** | Luna | Ay (P-007). |
 | G-031 | `gorseller/ham/gezegen-dunya-p001-luna.png` | Yapay zekâ görseli | Luna · ChatGPT Image Generation · 2026-12-01 · istem: **kayıtlı değil** | OpenAI kullanım koşulları — **kontrol edilecek** | Luna | Dünya, Avrupa–Afrika görünümü (P-001). Kullanılmadı: yakınlaşma Türkiye merkezli Dünya görselinden (G-018) Anadolu'ya iniyor. |
+| G-032 | `gorseller/ham/vadi-2-luna.png` | Yapay zekâ görseli | Luna · ChatGPT Image Generation · 2026-12-02 · istem: **kayıtlı değil** | OpenAI kullanım koşulları — **kontrol edilecek** | Luna | 1254×1254. Vadi, yukarıdan bakış. Eğik vadi panoraması (G-020) yerine kullanılıyor. |
+| G-033 | `gorseller/ham/kasaba-dereboğazi-2-luna.png` | Yapay zekâ görseli | Luna · ChatGPT Image Generation · 2026-12-02 · istem: **kayıtlı değil** | OpenAI kullanım koşulları — **kontrol edilecek** | Luna | 1254×1254. Camili Dereboğazı (temsili). İlk kasaba görseli (G-021) yerine kullanılıyor. |
+| G-034 | `gorseller/ham/bahce-2-luna.png` | Yapay zekâ görseli | Luna · ChatGPT Image Generation · 2026-12-02 · istem: **kayıtlı değil** | OpenAI kullanım koşulları — **kontrol edilecek** | Luna | 1254×1254. Ortasında insan uzanan çilek bahçesi. G-022 yerine kullanılıyor; yakınlaşma insana iniyor. |
+| G-035 | `gorseller/ham/insan-luna.png` | Yapay zekâ görseli | Luna · ChatGPT Image Generation · 2026-12-02 · istem: **kayıtlı değil** | OpenAI kullanım koşulları — **kontrol edilecek** | Luna | 1254×1254. Çimenlerde uzanan insan (yapay zekâ ile üretilmiş, gerçek bir kişi değil). Yakınlaşma açık avuca. |
+| G-036 | `gorseller/ham/el-luna.png` | Yapay zekâ görseli | Luna · ChatGPT Image Generation · 2026-12-02 · istem: **kayıtlı değil** | OpenAI kullanım koşulları — **kontrol edilecek** | Luna | 1254×1254. Açık avuç içi. |
+| G-037 | `gorseller/ham/deri-luna.png` | Yapay zekâ görseli | Luna · ChatGPT Image Generation · 2026-12-02 · istem: **kayıtlı değil** | OpenAI kullanım koşulları — **kontrol edilecek** | Luna | 1254×1254. Avuç derisi, stilize makro. |
 
 ## Hatırlatmalar
 
