@@ -38,7 +38,7 @@
   <div id="olcum" class="soluk"></div>
 </div>
 <div id="ipucu">
-  <b>Sonsuz Evrenler — Kapı + Makro Dünya V1</b><br>"🌍 Eve dönüş": yıldızların arasından Dereboğazı'ndaki çilek bahçesine.<br>"🌌 Kapı yolculuğu": atomun içinden yeni bir evrenin gezegenine.<br>"🔈 Ses" ile sesi aç. Elle de gezebilirsin:<br>
+  <b>Sonsuz Evrenler — Kapı + Makro Dünya V1</b><br>"♾️ Sonsuz yolculuk": durmadan içeri, evrenden evrene.<br>"🌍 Eve dönüş": yıldızların arasından bahçedeki insana.<br>"🌌 Kapı yolculuğu": atomun içinden yeni bir evrenin gezegenine.<br>"🔈 Ses" ile sesi aç. Elle de gezebilirsin:<br>
   Fare tekerleği · iki parmakla sıkıştırma · tek parmakla yukarı/aşağı sürükleme<br>
   Klavye: ↑ içeri · ↓ dışarı · Boşluk otomatik yolculuk
 </div>
@@ -48,6 +48,7 @@
   <button id="btnIceri">İçeri ⏩</button>
   <button id="btnHiz">Hız 1×</button>
   <button id="btnBasa">Başa dön</button>
+  <button id="btnSonsuz" class="aktif">♾️ Sonsuz yolculuk</button>
   <button id="btnEv">🌍 Eve dönüş</button>
   <button id="btnKapi">🌌 Kapı yolculuğu</button>
   <button id="btnMikro">🔬 Mikro yolculuk</button>
@@ -77,7 +78,7 @@
 // ---------------------------------------------------------------------
 const MIKRO = [ // bir evrenin insanından içeri doğru
   { ad: 'İnsan',               tur: 'insan',    e:  0.23 }, // ~1,7 m
-  { ad: 'El',                  tur: 'el',       e: -0.7  }, // ~20 cm
+  { ad: 'El',                  tur: 'el',       e: -0.65 }, // ~22 cm
   { ad: 'Deri yüzeyi',         tur: 'deri',     e: -2.0  }, // ~1 cm
   { ad: 'Doku',                tur: 'doku',     e: -4.3  }, // ~50 µm görüş alanı (Mikro Dünya V1)
   { ad: 'Hücre',               tur: 'hucre',    e: -4.7  }, // ~20 µm
@@ -107,7 +108,7 @@ const KOZMIK = [ // yeni evrenin dışından insanına doğru
   { ad: 'Bölge',                 tur: 'bolge',     e: 5.78  }, // ~600 km
   { ad: 'Vadi',                  tur: 'vadi',      e: 4.2   }, // ~16 km
   { ad: 'Kasaba',                tur: 'kasaba',    e: 3.1   }, // ~1,3 km
-  { ad: 'Bahçe',                 tur: 'bahce',     e: 1.5   },
+  { ad: 'Bahçe',                 tur: 'bahce',     e: 0.85  }, // ~7 m
 ];
 // Döngünün uzunlukları (onluk cinsinden):
 const INSAN_E = MIKRO[0].e;
@@ -227,7 +228,7 @@ function noktalar(r, R, cx, cy, adet, rMin, rMax, renkFn, bosMerkez = 0.18) {
 // Bütün dünya, yakınlaşma yolunun merkezine göre nanometre (nm) cinsinden
 // tanımlıdır; aynı yere dönünce aynı moleküller oradadır (tohum sistemi).
 // =====================================================================
-const MIKRO_VERI = {"hucre": {"dosya": "hucre-01.webp", "yaricap": 618.2, "hedef": [566.9, 592.8], "veri": "g/hucre-01.webp"}, "doku": {"dosya": "doku-01.webp", "yaricap": 627, "hedef": [715, 875], "veri": "g/doku-01.webp"}, "mitokondri": {"dosya": "mitokondri-01.webp", "yaricap": 615, "hedef": [627, 597], "veri": "g/mitokondri-01.webp"}, "ribozom": {"dosya": "ribozom-01.webp", "yaricap": 525, "hedef": [1165, 505], "veri": "g/ribozom-01.webp"}, "protein": {"dosya": "protein-01.webp", "yaricap": 571, "hedef": [629, 612], "veri": "g/protein-01.webp"}, "parca_hucre": {"dosya": "parcalar-hucre.webp", "olcek": 0.5, "parcalar": [[16, 52, 274, 270], [316, 41, 263, 281], [570, 51, 433, 259], [972, 58, 271, 232], [25, 364, 267, 253], [317, 355, 265, 257], [609, 354, 301, 247], [936, 364, 306, 238], [14, 645, 291, 259], [318, 649, 262, 253], [594, 630, 326, 272], [935, 633, 300, 262], [29, 955, 215, 226], [243, 946, 445, 242], [662, 932, 280, 269], [963, 926, 280, 275]], "renkler": ["#b05caf", "#ab4c8c", "#b8639a", "#e39138", "#b74f95", "#8c6c9c", "#9c5dab", "#b244ae", "#bb50a7", "#ac55a0", "#926f90", "#b54f9c", "#e49435", "#b45897", "#a05ca7", "#ba5ea1"], "veri": "g/parcalar-hucre.webp"}, "parca_matriks": {"dosya": "parcalar-matriks.webp", "olcek": 0.5, "parcalar": [[9, 20, 345, 333], [364, 14, 268, 312], [653, 27, 294, 287], [962, 61, 274, 247], [23, 367, 281, 241], [320, 351, 319, 281], [657, 360, 258, 252], [940, 354, 296, 249], [17, 635, 282, 270], [336, 650, 267, 252], [637, 629, 279, 288], [940, 638, 297, 265], [40, 948, 144, 219], [191, 994, 83, 81], [310, 952, 292, 236], [622, 938, 298, 270], [942, 925, 301, 286], [110, 1065, 169, 132]], "renkler": ["#b34d8d", "#c55b75", "#c34a8c", "#9f72ba", "#b84991", "#af4d95", "#c4537a", "#8d66a0", "#be527b", "#745cb3", "#c65d74", "#c13f8b", "#cf6c89", "#eb8445", "#a175b4", "#b84b83", "#b64c91", "#dd765a"], "veri": "g/parcalar-matriks.webp"}, "parca_molekul": {"dosya": "parcalar-molekul.webp", "olcek": 0.5, "parcalar": [[14, 54, 238, 234], [270, 59, 233, 226], [514, 37, 237, 263], [753, 51, 234, 230], [996, 54, 245, 240], [22, 323, 221, 274], [270, 364, 232, 205], [506, 348, 243, 219], [758, 355, 228, 220], [996, 344, 238, 239], [15, 625, 224, 273], [240, 647, 248, 220], [505, 638, 231, 232], [749, 646, 247, 235], [1008, 642, 227, 220], [13, 928, 240, 243], [271, 944, 224, 224], [505, 922, 245, 253], [767, 927, 232, 248], [1018, 929, 223, 234]], "renkler": ["#b84d78", "#b62faf", "#7d5fc3", "#d34960", "#704dc8", "#c65965", "#9756b7", "#aa3f93", "#666dcd", "#d74467", "#905cb5", "#985d8d", "#aa30af", "#b0488b", "#8958b8", "#b94d75", "#8f51b9", "#ba4578", "#a830b2", "#d74774"], "veri": "g/parcalar-molekul.webp"}, "galaksi": {"dosya": "galaksi-sarmal.webp", "yaricap": 610, "hedef": [930, 630], "veri": "g/galaksi-sarmal.webp"}, "evren_a": {"dosya": "evren-a.webp", "yaricap": 612, "hedef": [629, 579], "veri": "g/evren-a.webp"}, "evren_b": {"dosya": "evren-b.webp", "yaricap": 612, "hedef": [621, 584], "veri": "g/evren-b.webp"}, "ag_a": {"dosya": "ag_a.webp", "yaricap": 627, "hedef": [627, 584], "veri": "g/ag_a.webp"}, "ag_b": {"dosya": "ag_b.webp", "yaricap": 627, "hedef": [634, 594], "veri": "g/ag_b.webp"}, "ag_c": {"dosya": "ag_c.webp", "yaricap": 627, "hedef": [664, 564], "veri": "g/ag_c.webp"}, "superkume": {"dosya": "superkume.webp", "yaricap": 627, "hedef": [645, 587], "veri": "g/superkume.webp"}, "kol": {"dosya": "kol.webp", "yaricap": 627, "hedef": [627, 600], "veri": "g/kol.webp"}, "parca_galaksi": {"dosya": "parcalar-galaksi.webp", "olcek": 0.5, "parcalar": [[52, 39, 258, 247], [423, 48, 232, 171], [719, 13, 246, 224], [1025, 56, 195, 160], [41, 331, 188, 129], [284, 251, 147, 138], [456, 262, 349, 326], [868, 258, 284, 218], [52, 496, 225, 186], [316, 511, 78, 85], [703, 562, 188, 180], [968, 512, 239, 206], [35, 744, 265, 239], [385, 644, 229, 171], [854, 745, 280, 216], [251, 906, 248, 234], [578, 843, 214, 117], [592, 995, 303, 179], [972, 975, 237, 206], [61, 1071, 140, 131]], "renkler": ["#5c4862", "#6d472f", "#61385a", "#604b5a", "#613d6b", "#4f4565", "#674b65", "#5a4451", "#734326", "#5b4561", "#5a4562", "#624c76", "#6c3f6d", "#634c60", "#4a405d", "#5c3f54", "#604f5d", "#6e535d", "#5d4972", "#58445f"], "veri": "g/parcalar-galaksi.webp"}, "parca_bulutsu": {"dosya": "parcalar-bulutsu.webp", "olcek": 0.5, "parcalar": [[9, 13, 324, 286], [361, 57, 247, 218], [638, 47, 325, 233], [1003, 29, 226, 225], [27, 301, 426, 259], [431, 255, 440, 304], [933, 307, 274, 235], [16, 599, 282, 274], [291, 569, 331, 302], [651, 565, 286, 296], [950, 552, 290, 249], [0, 887, 261, 259], [270, 891, 320, 314], [617, 907, 274, 284], [903, 834, 340, 371]], "renkler": ["#6c305b", "#3d4973", "#6c504f", "#69545e", "#5b4a50", "#823653", "#3b4773", "#642d63", "#664940", "#50504d", "#623f61", "#394479", "#594c5f", "#81415d", "#583a6c"], "veri": "g/parcalar-bulutsu.webp"}, "galaksi_cubuklu": {"dosya": "galaksi_cubuklu.webp", "yaricap": 585, "hedef": [921, 358], "veri": "g/galaksi_cubuklu.webp"}, "galaksi_eliptik": {"dosya": "galaksi_eliptik.webp", "yaricap": 500, "hedef": [800, 470], "veri": "g/galaksi_eliptik.webp"}, "galaksi_duzensiz": {"dosya": "galaksi_duzensiz.webp", "yaricap": 540, "hedef": [1042, 733], "veri": "g/galaksi_duzensiz.webp"}, "dunya": {"dosya": "dunya.webp", "yaricap": 605, "hedef": [705, 621], "disk": [626, 620, 605], "veri": "g/dunya.webp"}, "anadolu": {"dosya": "anadolu.webp", "yaricap": 627, "hedef": [580, 640], "veri": "g/anadolu.webp"}, "vadi": {"dosya": "vadi.webp", "yaricap": 627, "hedef": [960, 790], "veri": "g/vadi.webp"}, "kasaba": {"dosya": "kasaba.webp", "yaricap": 627, "hedef": [735, 760], "veri": "g/kasaba.webp"}, "bahce": {"dosya": "bahce.webp", "yaricap": 627, "hedef": [760, 830], "veri": "g/bahce.webp"}, "yildiz": {"dosya": "yildiz.webp", "yaricap": 220, "hedef": [311, 300], "disk": [311, 300, 220], "boyut": 627, "veri": "g/yildiz.webp"}, "gz_col": {"dosya": "gz_col.webp", "yaricap": 598, "hedef": [745, 640], "disk": [621, 617, 598], "boyut": 1254, "veri": "g/gz_col.webp"}, "gz_buz": {"dosya": "gz_buz.webp", "yaricap": 597, "hedef": [700, 700], "disk": [620, 612, 597], "boyut": 1254, "veri": "g/gz_buz.webp"}, "gz_volkan": {"dosya": "gz_volkan.webp", "yaricap": 596, "hedef": [560, 700], "disk": [615, 612, 596], "boyut": 1254, "veri": "g/gz_volkan.webp"}, "gz_orman": {"dosya": "gz_orman.webp", "yaricap": 600, "hedef": [720, 560], "disk": [622, 612, 600], "boyut": 1254, "veri": "g/gz_orman.webp"}, "ay": {"dosya": "ay.webp", "yaricap": 583, "hedef": [621, 616], "disk": [621, 616, 583], "boyut": 1254, "veri": "g/ay.webp"}, "gz_okyanus": {"dosya": "gz_okyanus.webp", "yaricap": 240, "hedef": [200, 230], "disk": [256, 256, 240], "boyut": 512, "veri": "g/gz_okyanus.webp"}};
+const MIKRO_VERI = {"hucre": {"dosya": "hucre-01.webp", "yaricap": 618.2, "hedef": [566.9, 592.8], "veri": "g/hucre-01.webp"}, "doku": {"dosya": "doku-01.webp", "yaricap": 627, "hedef": [715, 875], "veri": "g/doku-01.webp"}, "mitokondri": {"dosya": "mitokondri-01.webp", "yaricap": 615, "hedef": [627, 597], "veri": "g/mitokondri-01.webp"}, "ribozom": {"dosya": "ribozom-01.webp", "yaricap": 525, "hedef": [1165, 505], "veri": "g/ribozom-01.webp"}, "protein": {"dosya": "protein-01.webp", "yaricap": 571, "hedef": [629, 612], "veri": "g/protein-01.webp"}, "parca_hucre": {"dosya": "parcalar-hucre.webp", "olcek": 0.5, "parcalar": [[16, 52, 274, 270], [316, 41, 263, 281], [570, 51, 433, 259], [972, 58, 271, 232], [25, 364, 267, 253], [317, 355, 265, 257], [609, 354, 301, 247], [936, 364, 306, 238], [14, 645, 291, 259], [318, 649, 262, 253], [594, 630, 326, 272], [935, 633, 300, 262], [29, 955, 215, 226], [243, 946, 445, 242], [662, 932, 280, 269], [963, 926, 280, 275]], "renkler": ["#b05caf", "#ab4c8c", "#b8639a", "#e39138", "#b74f95", "#8c6c9c", "#9c5dab", "#b244ae", "#bb50a7", "#ac55a0", "#926f90", "#b54f9c", "#e49435", "#b45897", "#a05ca7", "#ba5ea1"], "veri": "g/parcalar-hucre.webp"}, "parca_matriks": {"dosya": "parcalar-matriks.webp", "olcek": 0.5, "parcalar": [[9, 20, 345, 333], [364, 14, 268, 312], [653, 27, 294, 287], [962, 61, 274, 247], [23, 367, 281, 241], [320, 351, 319, 281], [657, 360, 258, 252], [940, 354, 296, 249], [17, 635, 282, 270], [336, 650, 267, 252], [637, 629, 279, 288], [940, 638, 297, 265], [40, 948, 144, 219], [191, 994, 83, 81], [310, 952, 292, 236], [622, 938, 298, 270], [942, 925, 301, 286], [110, 1065, 169, 132]], "renkler": ["#b34d8d", "#c55b75", "#c34a8c", "#9f72ba", "#b84991", "#af4d95", "#c4537a", "#8d66a0", "#be527b", "#745cb3", "#c65d74", "#c13f8b", "#cf6c89", "#eb8445", "#a175b4", "#b84b83", "#b64c91", "#dd765a"], "veri": "g/parcalar-matriks.webp"}, "parca_molekul": {"dosya": "parcalar-molekul.webp", "olcek": 0.5, "parcalar": [[14, 54, 238, 234], [270, 59, 233, 226], [514, 37, 237, 263], [753, 51, 234, 230], [996, 54, 245, 240], [22, 323, 221, 274], [270, 364, 232, 205], [506, 348, 243, 219], [758, 355, 228, 220], [996, 344, 238, 239], [15, 625, 224, 273], [240, 647, 248, 220], [505, 638, 231, 232], [749, 646, 247, 235], [1008, 642, 227, 220], [13, 928, 240, 243], [271, 944, 224, 224], [505, 922, 245, 253], [767, 927, 232, 248], [1018, 929, 223, 234]], "renkler": ["#b84d78", "#b62faf", "#7d5fc3", "#d34960", "#704dc8", "#c65965", "#9756b7", "#aa3f93", "#666dcd", "#d74467", "#905cb5", "#985d8d", "#aa30af", "#b0488b", "#8958b8", "#b94d75", "#8f51b9", "#ba4578", "#a830b2", "#d74774"], "veri": "g/parcalar-molekul.webp"}, "galaksi": {"dosya": "galaksi-sarmal.webp", "yaricap": 610, "hedef": [930, 630], "veri": "g/galaksi-sarmal.webp"}, "evren_a": {"dosya": "evren-a.webp", "yaricap": 612, "hedef": [629, 579], "veri": "g/evren-a.webp"}, "evren_b": {"dosya": "evren-b.webp", "yaricap": 612, "hedef": [621, 584], "veri": "g/evren-b.webp"}, "ag_a": {"dosya": "ag_a.webp", "yaricap": 627, "hedef": [627, 584], "veri": "g/ag_a.webp"}, "ag_b": {"dosya": "ag_b.webp", "yaricap": 627, "hedef": [634, 594], "veri": "g/ag_b.webp"}, "ag_c": {"dosya": "ag_c.webp", "yaricap": 627, "hedef": [664, 564], "veri": "g/ag_c.webp"}, "superkume": {"dosya": "superkume.webp", "yaricap": 627, "hedef": [645, 587], "veri": "g/superkume.webp"}, "kol": {"dosya": "kol.webp", "yaricap": 627, "hedef": [627, 600], "veri": "g/kol.webp"}, "parca_galaksi": {"dosya": "parcalar-galaksi.webp", "olcek": 0.5, "parcalar": [[52, 39, 258, 247], [423, 48, 232, 171], [719, 13, 246, 224], [1025, 56, 195, 160], [41, 331, 188, 129], [284, 251, 147, 138], [456, 262, 349, 326], [868, 258, 284, 218], [52, 496, 225, 186], [316, 511, 78, 85], [703, 562, 188, 180], [968, 512, 239, 206], [35, 744, 265, 239], [385, 644, 229, 171], [854, 745, 280, 216], [251, 906, 248, 234], [578, 843, 214, 117], [592, 995, 303, 179], [972, 975, 237, 206], [61, 1071, 140, 131]], "renkler": ["#5c4862", "#6d472f", "#61385a", "#604b5a", "#613d6b", "#4f4565", "#674b65", "#5a4451", "#734326", "#5b4561", "#5a4562", "#624c76", "#6c3f6d", "#634c60", "#4a405d", "#5c3f54", "#604f5d", "#6e535d", "#5d4972", "#58445f"], "veri": "g/parcalar-galaksi.webp"}, "parca_bulutsu": {"dosya": "parcalar-bulutsu.webp", "olcek": 0.5, "parcalar": [[9, 13, 324, 286], [361, 57, 247, 218], [638, 47, 325, 233], [1003, 29, 226, 225], [27, 301, 426, 259], [431, 255, 440, 304], [933, 307, 274, 235], [16, 599, 282, 274], [291, 569, 331, 302], [651, 565, 286, 296], [950, 552, 290, 249], [0, 887, 261, 259], [270, 891, 320, 314], [617, 907, 274, 284], [903, 834, 340, 371]], "renkler": ["#6c305b", "#3d4973", "#6c504f", "#69545e", "#5b4a50", "#823653", "#3b4773", "#642d63", "#664940", "#50504d", "#623f61", "#394479", "#594c5f", "#81415d", "#583a6c"], "veri": "g/parcalar-bulutsu.webp"}, "galaksi_cubuklu": {"dosya": "galaksi_cubuklu.webp", "yaricap": 585, "hedef": [921, 358], "veri": "g/galaksi_cubuklu.webp"}, "galaksi_eliptik": {"dosya": "galaksi_eliptik.webp", "yaricap": 500, "hedef": [800, 470], "veri": "g/galaksi_eliptik.webp"}, "galaksi_duzensiz": {"dosya": "galaksi_duzensiz.webp", "yaricap": 540, "hedef": [1042, 733], "veri": "g/galaksi_duzensiz.webp"}, "dunya": {"dosya": "dunya.webp", "yaricap": 605, "hedef": [705, 621], "disk": [626, 620, 605], "veri": "g/dunya.webp"}, "anadolu": {"dosya": "anadolu.webp", "yaricap": 627, "hedef": [580, 640], "veri": "g/anadolu.webp"}, "vadi": {"dosya": "vadi.webp", "yaricap": 627, "hedef": [770, 330], "veri": "g/vadi.webp"}, "kasaba": {"dosya": "kasaba.webp", "yaricap": 627, "hedef": [660, 700], "veri": "g/kasaba.webp"}, "bahce": {"dosya": "bahce.webp", "yaricap": 627, "hedef": [629, 660], "veri": "g/bahce.webp"}, "insan": {"dosya": "insan.webp", "yaricap": 627, "hedef": [1120, 245], "veri": "g/insan.webp"}, "el": {"dosya": "el.webp", "yaricap": 627, "hedef": [580, 650], "veri": "g/el.webp"}, "deri": {"dosya": "deri.webp", "yaricap": 627, "hedef": [627, 627], "veri": "g/deri.webp"}, "yildiz": {"dosya": "yildiz.webp", "yaricap": 220, "hedef": [311, 300], "disk": [311, 300, 220], "boyut": 627, "veri": "g/yildiz.webp"}, "gz_col": {"dosya": "gz_col.webp", "yaricap": 598, "hedef": [745, 640], "disk": [621, 617, 598], "boyut": 1254, "veri": "g/gz_col.webp"}, "gz_buz": {"dosya": "gz_buz.webp", "yaricap": 597, "hedef": [700, 700], "disk": [620, 612, 597], "boyut": 1254, "veri": "g/gz_buz.webp"}, "gz_volkan": {"dosya": "gz_volkan.webp", "yaricap": 596, "hedef": [560, 700], "disk": [615, 612, 596], "boyut": 1254, "veri": "g/gz_volkan.webp"}, "gz_orman": {"dosya": "gz_orman.webp", "yaricap": 600, "hedef": [720, 560], "disk": [622, 612, 600], "boyut": 1254, "veri": "g/gz_orman.webp"}, "ay": {"dosya": "ay.webp", "yaricap": 583, "hedef": [621, 616], "disk": [621, 616, 583], "boyut": 1254, "veri": "g/ay.webp"}, "gz_okyanus": {"dosya": "gz_okyanus.webp", "yaricap": 240, "hedef": [200, 230], "disk": [256, 256, 240], "boyut": 512, "veri": "g/gz_okyanus.webp"}};
 const GORSEL = {};
 for (const ad in MIKRO_VERI) {
   const g = MIKRO_VERI[ad];
@@ -637,7 +638,7 @@ function kuarkCiz(o, cx, cy, R, zaman) {                 // protonun içi: kayna
 
 // --- Dağıtıcı: nesneCiz bunu önce çağırır ---------------------------------
 const MIKRO_TURLER = new Set(['doku', 'hucre', 'organel', 'ribozom', 'protein', 'atom', 'bosluk', 'cekirdek', 'proton', 'kuark',
-  'sis', 'evren', 'ag', 'superkume', 'grup', 'galaksi', 'kol', 'gezegen', 'bolge', 'vadi', 'kasaba', 'bahce']);
+  'sis', 'evren', 'ag', 'superkume', 'grup', 'galaksi', 'kol', 'gezegen', 'bolge', 'vadi', 'kasaba', 'bahce', 'insan', 'el', 'deri']);
 function mikroCiz(o, cx, cy, R, zaman) {
   if (mod === 2 || !MIKRO_TURLER.has(o.tur)) return false;
   switch (o.tur) {
@@ -654,7 +655,7 @@ function mikroCiz(o, cx, cy, R, zaman) {
   if (D.tip) D = tipliDurak(o.tur, o.evren === 0 && D.tip0 ? D.tip0 : evrenOzellik(o.evren)[D.tipAlan || 'galaksi']);   // tipe göre farklı durak
   const sec = rastgeleUretec(nesneTohumu(o.evren, 500 + o.idx));
   const gorsel = D.varyant ? D.varyant[o.evren === 0 ? 0 : Math.floor(sec() * D.varyant.length)] : D.gorsel;
-  const don = D.don && o.evren !== 0 ? { aci: sec() * 6.2832, ayna: sec() < 0.5 } : null;   // Evren 0 (bizim evren) sabit
+  const don = o.evren === 0 ? null : D.don ? { aci: sec() * 6.2832, ayna: sec() < 0.5 } : D.ayna ? { aci: 0, ayna: true } : null;   // Evren 0 (bizim evren) sabit
   if (gorsel && !hazir(gorsel)) return false;
   const a0 = ctx.globalAlpha;
   if (D.belirme) ctx.globalAlpha = a0 * yumusak((Math.log10(R / (DIAG / 2)) - D.belirme[0]) / D.belirme[1]);
@@ -662,7 +663,7 @@ function mikroCiz(o, cx, cy, R, zaman) {
     if (D.arka) canliKatman(D.arka, o, cx, cy, R, zaman, 0);
     // sonme: görsel çok büyütülüp bulanıklaşınca söner (altındaki kod katmanı devralır)
     const gAlfa = D.sonme && gorsel ? 1 - yumusak((R / GORSEL[gorsel].yaricap * dpr - D.sonme[0]) / D.sonme[1]) : 1;
-    if (gorsel && gAlfa > 0.01) { const a1 = ctx.globalAlpha; ctx.globalAlpha = a1 * gAlfa; gorselCiz(gorsel, o.evren, cx, cy, R, don); ctx.globalAlpha = a1; }
+    if (gorsel && gAlfa > 0.01) { const a1 = ctx.globalAlpha; ctx.globalAlpha = a1 * gAlfa; gorselCiz(gorsel, D.renkSabit ? 0 : o.evren, cx, cy, R, don); ctx.globalAlpha = a1; }
     const buyutme = gorsel ? R / GORSEL[gorsel].yaricap * dpr : 0;
     if (D.golge && gorsel) bulutGolgeleri(o, gorsel, cx, cy, R, zaman, D.golge);
     if (D.gece && gorsel && GORSEL[gorsel].disk) {          // gece yüzü: yıldız solda
@@ -720,13 +721,19 @@ Object.assign(DURAK, {
                                          katmanlar: ['yildiz_yasli_1', 'yildiz_yasli_2', 'yildiz_yasli_3'] } } } },
 });
 // --- Evren 0'ın yeryüzü (Makro V2-B): Dünya'dan çilek bahçesine ---------------
-KATMAN.isik_tozu = { t: 2, adet: 1, yildiz: true, suzul: 0.5, tohum: 81, renkler: ['#fff3c4', '#ffe39a', '#ffd27a', '#fff9e6'] };
+KATMAN.isik_tozu = { t: 0.6, adet: 1, yildiz: true, suzul: 0.5, tohum: 81, renkler: ['#fff3c4', '#ffe39a', '#ffd27a', '#fff9e6'] };
 Object.assign(DURAK, {
-  bolge:   { gorsel: 'anadolu', evren0: true, belirme: [-0.75, 0.45], golge: 7 },
-  vadi:    { gorsel: 'vadi', evren0: true, belirme: [-0.75, 0.45], golge: 5 },
-  kasaba:  { gorsel: 'kasaba', evren0: true, belirme: [-0.75, 0.45], golge: 3 },
-  bahce:   { gorsel: 'bahce', evren0: true, belirme: [-1.0, 0.6],
-             on: { birim: 1, maske: [40, 20], katmanlar: ['isik_tozu'] } },          // akşam ışığında süzülen tozlar
+  // Hayal evrenleri de (Paket C gelene kadar) bu görselleri aynalanmış ve kendi renklerinde kullanır
+  bolge:   { gorsel: 'anadolu', belirme: [-0.75, 0.45], golge: 7, ayna: true },
+  vadi:    { gorsel: 'vadi', belirme: [-0.75, 0.45], golge: 5, ayna: true },
+  kasaba:  { gorsel: 'kasaba', belirme: [-0.75, 0.45], golge: 3, ayna: true },
+  bahce:   { gorsel: 'bahce', belirme: [-1.15, 0.55], ayna: true,
+             on: { birim: 1, maske: [8, 6], katmanlar: ['isik_tozu'] } },             // güneşte süzülen tozlar
+  // İnsan, el ve deri her evrende doğal renginde: her evrenin sonunda bizim gibi bir insan
+  insan:   { gorsel: 'insan', belirme: [-0.6, 0.4], renkSabit: true,
+             on: { birim: 1, maske: [3, 2], katmanlar: ['isik_tozu'] } },
+  el:      { gorsel: 'el', belirme: [-0.7, 0.45], renkSabit: true },
+  deri:    { gorsel: 'deri', belirme: [-0.8, 0.5], renkSabit: true },
 });
 // Bulut gölgeleri: görselin üzerinde yavaşça kayan yumuşak gölgeler (görsel koordinatlarında, yakınlaştıkça büyür)
 function bulutGolgeleri(o, ad, cx, cy, R, zaman, adet) {
@@ -744,7 +751,7 @@ function bulutGolgeleri(o, ad, cx, cy, R, zaman, adet) {
   ctx.globalAlpha = a0;
 }
 // Kenarı ekrana girebilen tam dolu görsellerde üst durak biraz daha geç söner (boşluk siyah görünmesin)
-const GEC_SONME = new Set(['gezegen', 'bolge', 'vadi', 'kasaba']);
+const GEC_SONME = new Set(['gezegen', 'bolge', 'vadi', 'kasaba', 'bahce', 'insan', 'el']);
 const EVREN0_ADLARI = { gezegen: 'Dünya', bolge: 'Anadolu', vadi: 'Vadi', kasaba: 'Dereboğazı', bahce: 'Çilek bahçesi' };
 const tipCache = new Map();
 function tipliDurak(tur, tip) {
@@ -1402,8 +1409,11 @@ function yolculuk(baslangicE, durE) {          // bulunduğun döngüde (en az E
 }
 btn('btnMikro').onclick = () => yolculuk(-3.7, null);
 btn('btnKapi').onclick = () => yolculuk(-12.5, 6.4);
+btn('btnSonsuz').onclick = () => {             // ♾️ durmadan: insandan içeri, kapıdan yeni evrene, oradan yeni bir insana ...
+  hedefP = P = Math.max(0, Math.floor(P / C)) * C - 0.3; durHedef = null; hizIdx = 1; btn('btnHiz').textContent = 'Hız 4×'; otomatikAyarla(1);
+};
 btn('btnEv').onclick = () => {                 // Evren 0: yıldız mahallesinden çilek bahçesine (bizim evren, döngü -1'in kozmik yarısı)
-  hedefP = P = -C + A + B + (KOZMIK[0].e - 18.3); durHedef = -C + A + B + (KOZMIK[0].e - 0.9);
+  hedefP = P = -C + A + B + (KOZMIK[0].e - 18.3); durHedef = -C + A + B + (KOZMIK[0].e - INSAN_E) - 0.05;
   hizIdx = 0; btn('btnHiz').textContent = 'Hız 1×'; otomatikAyarla(1);
 };
 btn('btnSes').onclick = () => sesAyarla(!SES.acik);
@@ -1451,7 +1461,7 @@ function bilgiGuncelle(gorunur) {
   let simdiki = null;
   for (const g of gorunur) if (g.d >= -0.35) simdiki = g.o;
   let ad = nesneAdi(simdiki);
-  if (simdiki && simdiki.tur === 'insan') ad += ' — ' + evrenOzellik(simdiki.evren).isim;
+  if (simdiki && simdiki.tur === 'insan' && simdiki.evren !== 0) ad += ' — ' + evrenOzellik(simdiki.evren).isim;
   const olcek = k.kopru
     ? kopruOlcekYazisi(k.t)
     : olcekYazisi(k.e);
