@@ -20,6 +20,25 @@
     border: 1px solid #555; border-radius: 6px; padding: 7px 10px; }
   #kontrol button.aktif { background: #2a5d7a; border-color: #6cf; }
   #kontrol input { width: 90px; }
+  body.sinema #bilgi, body.sinema #kontrol, body.sinema #dongu, body.sinema #ipucu { display: none; }
+  body.sinema canvas { cursor: none; } body.sinema.imlec canvas { cursor: default; }
+  #sinemaMenu { position: fixed; left: 50%; bottom: max(22px, env(safe-area-inset-bottom)); transform: translate(-50%, 14px);
+    display: none; gap: 8px; padding: 8px 10px; border-radius: 999px; background: rgba(10,10,16,.55);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.12);
+    opacity: 0; transition: opacity .5s, transform .5s; pointer-events: none; white-space: nowrap; }
+  body.sinema #sinemaMenu { display: flex; }
+  #sinemaMenu.acik { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+  #sinemaMenu button { font: inherit; font-size: 15px; color: #eee; background: transparent; border: 0;
+    border-radius: 999px; padding: 9px 12px; min-width: 44px; }
+  #sinemaMenu button:active { background: rgba(255,255,255,.15); }
+  #acilis { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: #000; color: #ddd; transition: opacity 2.5s ease; cursor: pointer; z-index: 10; }
+  #acilis h1 { font: 300 clamp(18px, 5.6vw, 30px)/1.2 Georgia, "Times New Roman", serif; letter-spacing: .28em; margin: 0 0 26px; padding-left: .28em; text-align: center;
+    animation: belir 3s ease both; }
+  #acilis p { font-size: 13px; letter-spacing: .2em; opacity: .55; margin: 0; animation: belir 3s 1.5s ease both, nefes 3s 4.5s ease-in-out infinite; }
+  #acilis.kapan { opacity: 0; pointer-events: none; }
+  @keyframes belir { from { opacity: 0; } }
+  @keyframes nefes { 50% { opacity: .2; } }
   #bolge { font-size: 12.5px; margin-top: 2px; }
   #ipucu { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%);
     background: rgba(0,0,0,.75); border: 1px solid #555; border-radius: 10px; padding: 14px 18px;
@@ -37,6 +56,8 @@
   <div id="bolge"></div>
   <div id="olcum" class="soluk"></div>
 </div>
+<div id="sinemaMenu"><button id="mOynat">⏸</button><button id="mYon">⏩ İçeri</button><button id="mHiz">Normal</button><button id="mSes">🔊</button><button id="mTam">⛶</button><button id="mGelistirici">⚙</button></div>
+<div id="acilis"><h1>SONSUZ EVRENLER</h1><p>DOKUN VE BAŞLA</p></div>
 <div id="ipucu">
   <b>Sonsuz Evrenler — Kapı + Makro Dünya V1</b><br>"♾️ Sonsuz yolculuk": durmadan içeri, evrenden evrene.<br>"🌍 Eve dönüş": yıldızların arasından bahçedeki insana.<br>"🌌 Kapı yolculuğu": atomun içinden yeni bir evrenin gezegenine.<br>"🔈 Ses" ile sesi aç. Elle de gezebilirsin:<br>
   Fare tekerleği · iki parmakla sıkıştırma · tek parmakla yukarı/aşağı sürükleme<br>
@@ -1295,6 +1316,7 @@ function nesneCiz(o, cx, cy, R, zaman) {
 }
 
 function etiketCiz(o, cx, cy, R, alfa) {
+  if (sinema) return;
   const D = 2 * R;
   const a = alfa * yumusak((D / DIAG - 0.06) / 0.08) * (1 - yumusak((D / DIAG - 0.7) / 0.25));
   if (a <= 0.02) return;
@@ -1481,7 +1503,7 @@ let oncekiZaman = performance.now();
 function kare(simdi) {
   const dt = Math.min(0.1, (simdi - oncekiZaman) / 1000);
   oncekiZaman = simdi;
-  if (otomatik) hedefP += otomatik * HIZLAR[hizIdx] * dt * (konumBilgisi(P).kopru ? 0.5 : 1);
+  if (otomatik) hedefP += otomatik * HIZLAR[hizIdx] * hizCarpan * dt * (konumBilgisi(P).kopru ? 0.5 : 1);
   if (otomatik === 1 && durHedef !== null && P >= durHedef) { otomatikAyarla(0); durHedef = null; }
   P += (hedefP - P) * (1 - Math.exp(-dt * 10));
   if (Math.abs(hedefP - P) < 1e-6) P = hedefP;
@@ -1506,7 +1528,7 @@ function kare(simdi) {
     etiketCiz(o, cx, cy, R, alfa);
   }
   // merkez işareti: yolculuğun yönü
-  ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 1;
+  if (!sinema) ctx.strokeStyle = 'rgba(255,255,255,.35)'; else ctx.strokeStyle = 'rgba(0,0,0,0)'; ctx.lineWidth = 1;
   ctx.beginPath(); ctx.moveTo(cx - 6, cy); ctx.lineTo(cx + 6, cy); ctx.moveTo(cx, cy - 6); ctx.lineTo(cx, cy + 6); ctx.stroke();
 
   bilgiGuncelle(gorunur);
@@ -1517,6 +1539,70 @@ function kare(simdi) {
   requestAnimationFrame(kare);
 }
 requestAnimationFrame(kare);
+
+
+// =====================================================================
+// SİNEMATİK MOD (Aşama: son düzlük, adım 1)
+// Tam ekran, yalnız görüntü. Dokununca küçük bir menü açılır, kendiliğinden kaybolur.
+// Geliştirici görünümü: menüdeki ⚙ ya da adres sonuna ?gelistirici=1
+// =====================================================================
+let sinema = !new URLSearchParams(location.search).has('gelistirici');
+let hizCarpan = 1;
+const SINEMA_HIZ = [['Yavaş', 1], ['Normal', 2], ['Hızlı', 5]];   // HIZLAR[0] (0,5 onluk/sn) ile çarpılır
+let sinemaHiz = 1, menuZaman = null, kilit = null;
+document.body.classList.toggle('sinema', sinema);
+
+function menuGoster() {
+  if (!sinema) return;
+  const m = btn('sinemaMenu'); m.classList.add('acik');
+  clearTimeout(menuZaman); menuZaman = setTimeout(() => m.classList.remove('acik'), 3500);
+  menuYaz();
+}
+function menuYaz() {
+  btn('mOynat').textContent = otomatik === 0 ? '▶' : '⏸';
+  btn('mYon').textContent = otomatik === -1 ? '⏪ Dışarı' : '⏩ İçeri';
+  btn('mHiz').textContent = SINEMA_HIZ[sinemaHiz][0];
+  btn('mSes').textContent = SES.acik ? '🔊' : '🔈';
+}
+let sonYon = 1;
+function sinemaHizAyarla(i) { sinemaHiz = i; hizIdx = 0; hizCarpan = SINEMA_HIZ[i][1]; }
+async function ekranKilidi() {                       // yolculuk sırasında ekran kararmasın
+  try { if ('wakeLock' in navigator && document.visibilityState === 'visible') kilit = await navigator.wakeLock.request('screen'); } catch (e) {}
+}
+document.addEventListener('visibilitychange', () => { if (sinema && document.visibilityState === 'visible') ekranKilidi(); });
+function tamEkran() {
+  const d = document.documentElement;
+  try { if (!document.fullscreenElement && d.requestFullscreen) d.requestFullscreen({ navigationUI: 'hide' }).catch(() => {}); } catch (e) {}
+}
+
+// Dokunma (kısa ve kımıldamadan) → menü. Sürükleme ve sıkıştırma eskisi gibi yakınlaştırır.
+let dokunus = null;
+tuval.addEventListener('pointerdown', e => { dokunus = parmaklar.size <= 1 ? { x: e.clientX, y: e.clientY, t: performance.now() } : null; });
+tuval.addEventListener('pointerup', e => {
+  if (dokunus && performance.now() - dokunus.t < 350 && Math.hypot(e.clientX - dokunus.x, e.clientY - dokunus.y) < 12) menuGoster();
+  dokunus = null;
+});
+document.addEventListener('mousemove', () => { if (sinema) { document.body.classList.add('imlec');
+  clearTimeout(window._imlec); window._imlec = setTimeout(() => document.body.classList.remove('imlec'), 2500); } });
+
+btn('mOynat').onclick = () => { otomatikAyarla(otomatik === 0 ? sonYon : 0); menuGoster(); };
+btn('mYon').onclick = () => { sonYon = otomatik === -1 ? 1 : -1; otomatikAyarla(sonYon); menuGoster(); };
+btn('mHiz').onclick = () => { sinemaHizAyarla((sinemaHiz + 1) % SINEMA_HIZ.length); menuGoster(); };
+btn('mSes').onclick = () => { sesAyarla(!SES.acik); menuGoster(); };
+btn('mTam').onclick = () => { document.fullscreenElement ? document.exitFullscreen() : tamEkran(); menuGoster(); };
+btn('mGelistirici').onclick = () => { sinema = false; document.body.classList.remove('sinema'); btn('sinemaMenu').classList.remove('acik'); hizCarpan = 1; };
+
+// Açılış: karanlıkta isim, "dokun ve başla"; dokununca Dünya'dan içeri doğru yolculuk başlar
+if (sinema) {
+  sinemaHizAyarla(1);
+  const n0 = -C + A + B + (KOZMIK[0].e - 7.6);         // bizim evren, uzaydan Dünya
+  P = hedefP = n0;
+  btn('acilis').onclick = () => {
+    tamEkran(); sesAyarla(true); ekranKilidi();
+    sonYon = 1; otomatikAyarla(1);
+    const a = btn('acilis'); a.classList.add('kapan'); setTimeout(() => a.remove(), 2600);
+  };
+} else btn('acilis').remove();
 
 // Test ve inceleme için (Luna'nın teknik incelemesi bunu kullanabilir)
 window.SE = {

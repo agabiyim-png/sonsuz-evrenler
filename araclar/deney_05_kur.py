@@ -19,12 +19,34 @@ def rep(old, new):
     src = src.replace(old, new)
 
 rep('<title>Sonsuz Evrenler — Çirkin İskelet V0.1</title>', '<title>Sonsuz Evrenler — Kapı + Makro Dünya V1</title>')
-rep('  #ipucu {', '''  #bolge { font-size: 12.5px; margin-top: 2px; }
+rep('  #ipucu {', '''  body.sinema #bilgi, body.sinema #kontrol, body.sinema #dongu, body.sinema #ipucu { display: none; }
+  body.sinema canvas { cursor: none; } body.sinema.imlec canvas { cursor: default; }
+  #sinemaMenu { position: fixed; left: 50%; bottom: max(22px, env(safe-area-inset-bottom)); transform: translate(-50%, 14px);
+    display: none; gap: 8px; padding: 8px 10px; border-radius: 999px; background: rgba(10,10,16,.55);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.12);
+    opacity: 0; transition: opacity .5s, transform .5s; pointer-events: none; white-space: nowrap; }
+  body.sinema #sinemaMenu { display: flex; }
+  #sinemaMenu.acik { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+  #sinemaMenu button { font: inherit; font-size: 15px; color: #eee; background: transparent; border: 0;
+    border-radius: 999px; padding: 9px 12px; min-width: 44px; }
+  #sinemaMenu button:active { background: rgba(255,255,255,.15); }
+  #acilis { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: #000; color: #ddd; transition: opacity 2.5s ease; cursor: pointer; z-index: 10; }
+  #acilis h1 { font: 300 clamp(18px, 5.6vw, 30px)/1.2 Georgia, "Times New Roman", serif; letter-spacing: .28em; margin: 0 0 26px; padding-left: .28em; text-align: center;
+    animation: belir 3s ease both; }
+  #acilis p { font-size: 13px; letter-spacing: .2em; opacity: .55; margin: 0; animation: belir 3s 1.5s ease both, nefes 3s 4.5s ease-in-out infinite; }
+  #acilis.kapan { opacity: 0; pointer-events: none; }
+  @keyframes belir { from { opacity: 0; } }
+  @keyframes nefes { 50% { opacity: .2; } }
+  #bolge { font-size: 12.5px; margin-top: 2px; }
   #ipucu {''')
 rep('<b>Sonsuz Evrenler — Çirkin İskelet V0.1</b><br>',
     '<b>Sonsuz Evrenler — Kapı + Makro Dünya V1</b><br>"♾️ Sonsuz yolculuk": durmadan içeri, evrenden evrene.<br>"🌍 Eve dönüş": yıldızların arasından bahçedeki insana.<br>"🌌 Kapı yolculuğu": atomun içinden yeni bir evrenin gezegenine.<br>"🔈 Ses" ile sesi aç. Elle de gezebilirsin:<br>')
 rep('  <div id="evren" class="soluk"></div>\n</div>',
-    '  <div id="evren" class="soluk"></div>\n  <div id="bolge"></div>\n  <div id="olcum" class="soluk"></div>\n</div>')
+    '  <div id="evren" class="soluk"></div>\n  <div id="bolge"></div>\n  <div id="olcum" class="soluk"></div>\n</div>\n'
+    '<div id="sinemaMenu"><button id="mOynat">⏸</button><button id="mYon">⏩ İçeri</button><button id="mHiz">Normal</button>'
+    '<button id="mSes">🔊</button><button id="mTam">⛶</button><button id="mGelistirici">⚙</button></div>\n'
+    '<div id="acilis"><h1>SONSUZ EVRENLER</h1><p>DOKUN VE BAŞLA</p></div>')
 rep('  <button id="btnBasa">Başa dön</button>',
     '  <button id="btnBasa">Başa dön</button>\n  <button id="btnSonsuz" class="aktif">♾️ Sonsuz yolculuk</button>\n  <button id="btnEv">🌍 Eve dönüş</button>\n  <button id="btnKapi">🌌 Kapı yolculuğu</button>\n  <button id="btnMikro">🔬 Mikro yolculuk</button>\n  <button id="btnSes">🔈 Ses: kapalı</button>\n  <button id="btnMod" class="aktif">Mod: Canlı</button>')
 rep("  { ad: 'Doku',                tur: 'doku',     e: -3.3  }, // ~0,5 mm",
@@ -49,12 +71,15 @@ rep("    const solma = 1 - yumusak((dSonraki + 0.3) / 0.3);",
 rep("  let ad = simdiki ? simdiki.ad : '';", "  let ad = nesneAdi(simdiki);")
 rep('// Her nesne türü için basit bir çizim. cx, cy = ekran merkezi; R = yarıçap (piksel)',
     modul + '\n// Her nesne türü için basit bir çizim. cx, cy = ekran merkezi; R = yarıçap (piksel)')
+rep("function etiketCiz(o, cx, cy, R, alfa) {\n", "function etiketCiz(o, cx, cy, R, alfa) {\n  if (sinema) return;\n")
+rep("  ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 1;\n  ctx.beginPath(); ctx.moveTo(cx - 6, cy);",
+    "  if (!sinema) ctx.strokeStyle = 'rgba(255,255,255,.35)'; else ctx.strokeStyle = 'rgba(0,0,0,0)'; ctx.lineWidth = 1;\n  ctx.beginPath(); ctx.moveTo(cx - 6, cy);")
 rep('function nesneCiz(o, cx, cy, R, zaman) {\n', 'function nesneCiz(o, cx, cy, R, zaman) {\n  if (mikroCiz(o, cx, cy, R, zaman)) return;\n')
 rep('    if (R > DIAG * 50) {', '    if (R > DIAG * 50 && !(mod !== 2 && MIKRO_TURLER.has(o.tur))) {')
 rep("  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);", "  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);\n  ortamGuncelle(); olcum.parcacik = 0; olcum.buyutme = 0; olcum.parca = 0; olcum.kare++;")
 # köprüde otomatik yolculuk yavaşlar; kapı yolculuğu galaksi kolunda durur
 rep("  if (otomatik) hedefP += otomatik * HIZLAR[hizIdx] * dt;",
-    "  if (otomatik) hedefP += otomatik * HIZLAR[hizIdx] * dt * (konumBilgisi(P).kopru ? 0.5 : 1);\n  if (otomatik === 1 && durHedef !== null && P >= durHedef) { otomatikAyarla(0); durHedef = null; }")
+    "  if (otomatik) hedefP += otomatik * HIZLAR[hizIdx] * hizCarpan * dt * (konumBilgisi(P).kopru ? 0.5 : 1);\n  if (otomatik === 1 && durHedef !== null && P >= durHedef) { otomatikAyarla(0); durHedef = null; }")
 rep("let otomatik = 0;", "let otomatik = 0, durHedef = null;")
 rep("    ? 'Ölçek: bilinmiyor — bilimin ışığının bittiği yer <span class=\"soluk\">(yaratıcı köprü)</span>'",
     "    ? kopruOlcekYazisi(k.t)")
@@ -86,6 +111,7 @@ btn('btnEv').onclick = () => {                 // Evren 0: yıldız mahallesinde
 };
 btn('btnSes').onclick = () => sesAyarla(!SES.acik);
 btn('btnTohum').onclick = () => {""")
+rep("// Test ve inceleme için (Luna'nın teknik incelemesi bunu kullanabilir)", open('araclar/sinema.js', encoding='utf-8').read() + "\n// Test ve inceleme için (Luna'nın teknik incelemesi bunu kullanabilir)")
 rep("  tohumAyarla(t) { KOK = t; evrenOzellikCache.clear(); },",
     "  tohumAyarla(t) { KOK = t; evrenOzellikCache.clear(); },\n  olcum, GORSEL, filtreVar, modAyarla(m) { mod = m; modYaz(); }, otomatikAyarla, kopruIlerleme, yolculuk,")
 open((yayin + '/index.html') if yayin else sys.argv[1], 'w', encoding='utf-8').write(src)
