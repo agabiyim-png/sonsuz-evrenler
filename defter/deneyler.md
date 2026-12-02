@@ -236,3 +236,24 @@ Her deney aynı şablonla yazılır: **Soru → Hipotez → Ne yapıldı → Nas
 - **"♾️ Sonsuz yolculuk":** Durmadan içeri, 4× hızda (bir evren ≈ 25 sn).
 - **Otomatik test:** İki evren boyunca hata yok, 45–60 kare/sn. Ekran görüntüleri: `deneyler/05-kapi-makro/tam-dongu.png`.
 - **Yayın:** https://agabiyim-png.github.io/sonsuz-evrenler/ (`gh-pages` dalı).
+
+---
+
+## D-006 — Sinematik mod
+
+- **Tarih:** 2026-12-02 · **Dal:** `gelistirme/sinematik-mod` · **Kod:** `araclar/sinema.js` (derleyen: `araclar/deney_05_kur.py`)
+- **Yol haritası (son düzlük):** 1) sinematik mod → 2) Paket C + geçiş iyileştirmeleri → 3) ses ve atmosfer → 4) son testler ve yayın: PWA, bekleyen PR'ların birleştirilmesi, bilimsel doğrulama. Emmi ve Luna onayladı.
+
+**Ne yapıldı:**
+- Açılış ekranı: karanlıkta "SONSUZ EVRENLER", altında "DOKUN VE BAŞLA". Dokununca tam ekran açılır (destekleyen tarayıcılarda), ses açılır, ekran kararması engellenir (Wake Lock). Yolculuk uzaydan Dünya'ya doğru, içeri başlar ve hiç durmaz.
+- Ekranda yazı, düğme, etiket ve merkez işareti yok. Yalnız görüntü.
+- Kısa bir dokunuş alttaki küçük menüyü açar; 3,5 saniye sonra kendiliğinden kaybolur. Menü: ⏸/▶, yön (İçeri/Dışarı), hız (Yavaş 0,5 · Normal 1 · Hızlı 2,5 onluk/sn), ses, tam ekran, ⚙ geliştirici görünümü.
+- Sürükleme ve iki parmakla sıkıştırma eskisi gibi elle gezdirir.
+- Geliştirici görünümü: menüdeki ⚙ ya da adresin sonuna `?gelistirici=1`.
+- Normal hızda bir evren yaklaşık 48 saniye.
+
+**Otomatik test (headless, telefon boyutu):** Açılış → dokunma → yolculuk → menü açılıp kapanıyor → hız değişiyor; hata yok, 42–60 kare/sn. Ekran görüntüleri: `deneyler/05-kapi-makro/sinematik-mod.png`.
+
+**Fark edilen ama sonraki adıma (geçiş iyileştirmeleri) bırakılan:** Uzun ve dar telefon ekranında, tam dolu görsellerin (vadi, kasaba) üst ve alt kenarı bir süre görünüyor; arkada bir önceki görselin bulanık hâli kalıyor.
+
+**Sonuç / Karar:** Emmi'nin ayrıntılı telefon testinden sonra.
